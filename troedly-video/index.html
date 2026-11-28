@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>TROEDLY Erklärvideo</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Quicksand:wght@600;700&display=swap">
+<style>
+html,body{margin:0;height:100%;background:#111;overflow:hidden}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;background:#F4F3EF;font-family:Inter,sans-serif;color:#111;overflow:hidden}
+.sc{position:absolute;inset:0;display:none}
+.hd{position:absolute;left:110px;right:110px;top:150px}
+.k{font:600 26px Inter,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#5C5C58}
+.t{font:700 84px/1.05 Quicksand,sans-serif;margin:12px 0 0}
+.bd{position:absolute;left:110px;right:110px;top:320px;height:530px}
+.card{background:#fff;border-radius:28px;padding:32px 38px;box-sizing:border-box}
+.y{background:#FDBA2D}.dk{background:#111;color:#fff}
+.big{font:700 44px/1.15 Quicksand,sans-serif}
+.tx{font:500 30px/1.35 Inter,sans-serif;color:#3A3A37}
+.dk .tx{color:#D9D7D0}
+.num{width:72px;height:72px;border-radius:50%;background:#111;color:#FDBA2D;font:700 38px Quicksand,sans-serif;display:flex;align-items:center;justify-content:center;flex:none}
+.g{display:grid;gap:22px;height:100%}
+.row{display:flex;gap:22px;align-items:stretch}
+.pill{display:inline-flex;align-items:center;height:60px;padding:0 28px;border-radius:999px;font:600 28px Inter,sans-serif;background:#fff}.pill.y{background:#FDBA2D}
+#top{position:absolute;left:110px;right:110px;top:40px;height:90px;display:flex;align-items:center;justify-content:space-between}
+#top img{height:92px}
+#chap{font:600 26px Inter,sans-serif;color:#5C5C58}
+#cap{position:absolute;left:150px;right:150px;bottom:54px;min-height:128px;background:#111;color:#fff;border-radius:28px;padding:22px 48px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;text-align:center;font:600 40px/1.3 Inter,sans-serif}
+#cap span{display:inline-block;white-space:pre}
+#bar{position:absolute;left:0;bottom:0;height:12px;background:#FDBA2D;width:100%;transform-origin:0 50%}
+#barbg{position:absolute;left:0;right:0;bottom:0;height:12px;background:#DAD8D1}
+.ph{background:#E2DFD7;border-radius:20px;display:flex;align-items:flex-end;padding:18px 20px;box-sizing:border-box;font:600 26px Inter,sans-serif;color:#3A3A37}
+.no{text-decoration:line-through;text-decoration-thickness:3px;color:#5C5C58}
+</style>
+</head>
+<body>
+<div id="stage">
+<div id="scenes"></div>
+<div id="top"><img src="logo.png" alt="Troedly Stöbermarkt"><div id="chap"></div></div>
+<div id="cap"></div>
+<div id="barbg"></div><div id="bar"></div>
+</div>
+<script>
+const BAR=2.4;
+const a=(t,fx)=>`data-t="${t}" data-fx="${fx||'up'}"`;
+const head=(k,t)=>`<div class="hd"><div class="k" ${a(.2)}>${k}</div><div class="t" ${a(.45)}>${t}</div></div>`;
+const KAT=[['Deko & Wohnen','Vasen, Figuren, Lampen'],['Kunst & Bilder','Gemälde, Drucke, Grafiken'],['Porzellan, Glas & Küche','Geschirr, Sammeltassen, Kristall'],['Münzen & Briefmarken','Münzen, Medaillen, Marken'],['Sammeln & Kurioses','Modellautos, Spielzeug, Reklame'],['Schmuck & Uhren','Schmuck, Armband- und Taschenuhren'],['Bücher & Musik','Bücher, Schallplatten, Noten'],['Technik & Werkzeug','Kameras, Radios, Werkzeug']];
+const S=[
+{name:'Start',bars:4,html:`
+<div style="position:absolute;inset:0;background:#FDBA2D"></div>
+<img src="logo.png" alt="" style="position:absolute;left:96px;top:60px;height:170px" ${a(.1,'none')}>
+<div style="position:absolute;left:110px;top:290px;right:110px">
+<div class="k" style="color:#111" ${a(.3)}>Konzept, Ablauf und Regeln</div>
+<div style="font:700 150px/1 Quicksand,sans-serif;margin-top:22px" ${a(.6)}>So funktioniert<br>TROEDLY</div>
+<div style="font:600 44px Inter,sans-serif;margin-top:40px" ${a(1.3)}>In vier Minuten, für dich und das ganze Team</div>
+</div>`,
+caps:[[.8,4.2,'Dieses Video erklärt TROEDLY: was wir verkaufen, wie ein Artikel online geht und wie Kunden uns finden.'],[5.3,3.8,'Es ist für dich und für alle, die im Lager und am Shop mitarbeiten.']]},
+
+{name:'Was ist TROEDLY?',bars:6,html:head('Die Idee','Was ist TROEDLY?')+`
+<div class="bd"><div class="g" style="grid-template-columns:repeat(3,1fr);grid-template-rows:390px 1fr">
+<div class="card" ${a(1.2)}><div class="num">1</div><div class="big" style="margin-top:26px">Online-Stöbermarkt</div><div class="tx" style="margin-top:12px">Ein eigener Shop unter troedly.de, aufgeräumt wie ein guter Flohmarktstand.</div></div>
+<div class="card" ${a(2.6)}><div class="num">2</div><div class="big" style="margin-top:26px">Aus Haushalts&shy;auflösungen</div><div class="tx" style="margin-top:12px">Gebrauchte Dinge mit Charakter. Selten auch original verpackte Neuware.</div></div>
+<div class="card y" ${a(4.0)}><div class="num">3</div><div class="big" style="margin-top:26px">Jedes Stück einmal</div><div class="tx" style="margin-top:12px;color:#111">Fast alles sind Einzelstücke. Was verkauft ist, ist weg.</div></div>
+<div class="card dk" style="grid-column:1 / 4;display:flex;align-items:center;gap:36px;padding:0 38px" ${a(9.3)}><div class="big" style="color:#FDBA2D;flex:none">Eigene Marke</div><div class="tx">Eigener Name, eigene Adresse, eigene E-Mail. Platzwerk kommt im Shop und in Kunden-Mails nicht vor.</div></div>
+</div></div>`,
+caps:[[.9,3.9,'TROEDLY ist ein Online-Stöbermarkt für gebrauchte Dinge aus Haushaltsauflösungen.'],[5.0,3.6,'Fast alles sind Einzelstücke. Was verkauft ist, ist weg.'],[9.0,4.9,'TROEDLY ist eine eigene Marke. Im Shop und in E-Mails an Kunden kommt Platzwerk nicht vor.']]},
+
+{name:'Käufer und Preise',bars:7,html:head('Zielgruppe und Preisniveau','Für wen und zu welchem Preis?')+`
+<div class="bd"><div class="row" style="height:100%">
+<div style="flex:1;display:flex;flex-direction:column;gap:22px">
+<div class="card y" style="flex:1.4;min-height:0;display:flex;gap:28px;align-items:center;padding:20px 34px" ${a(1.2,'left')}><div class="num">1</div><div><div class="big">Sammler</div><div class="tx" style="color:#111">Münzen, Marken, Porzellan, Uhren. Suchen gezielt und kennen sich aus.</div></div></div>
+<div class="card" style="flex:1;min-height:0;display:flex;gap:28px;align-items:center;padding:20px 34px" ${a(2.2,'left')}><div class="num">2</div><div><div class="big">Deko-Liebhaber</div><div class="tx">Einzelstücke fürs Zuhause.</div></div></div>
+<div class="card" style="flex:1;min-height:0;display:flex;gap:28px;align-items:center;padding:20px 34px" ${a(3.0,'left')}><div class="num">3</div><div><div class="big">Stöberer</div><div class="tx">Schauen, was neu ist.</div></div></div>
+</div>
+<div class="card" style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:26px" ${a(9.6,'right')}>
+<div class="big">Was kommt in den Shop?</div>
+<div style="display:flex;height:96px;border-radius:20px;overflow:hidden;font:700 34px Quicksand,sans-serif">
+<div style="width:20%;background:#DAD8D1;display:flex;align-items:center;justify-content:center;color:#5C5C58" ${a(10.4,'none')}>nein</div>
+<div style="width:28%;background:#FFE7A8;display:flex;align-items:center;justify-content:center" ${a(11.0,'none')}>selten</div>
+<div style="width:52%;background:#FDBA2D;display:flex;align-items:center;justify-content:center" ${a(11.6,'none')}>Kernsortiment</div>
+</div>
+<div style="display:flex;font:600 30px Inter,sans-serif;color:#3A3A37"><div style="width:20%">unter 20 €</div><div style="width:28%">20 bis 50 €</div><div style="width:52%">ab 50 €</div></div>
+<div class="tx">Festpreise. Mittleres Preisniveau, ausgewählte Stücke statt Masse.</div>
+</div>
+</div></div>`,
+caps:[[.9,3.8,'Die wichtigsten Käufer sind Sammler. Sie suchen gezielt und kennen sich aus.'],[5.0,3.8,'Deshalb zählen genaue Angaben, gute Detailfotos und keine Übertreibung.'],[9.4,6.6,'In den Shop kommen vor allem Stücke ab 50 Euro. Unter 20 Euro lohnt sich der Aufwand nicht.']]},
+
+{name:'Shop oder nicht?',bars:9,html:head('Die erste Entscheidung im Lager','Kommt das Stück in den Shop?')+`
+<div class="bd"><div class="g" style="grid-template-rows:repeat(4,1fr)">
+${[['Ab 50 €','In den Shop','Fotografieren und in die Artikelliste eintragen.','y',5.4],['20 bis 50 €','Nur wenn besonders','Sammlerstück, Marke oder etwas, das auffällt.','',8.0],['Unter 20 €','Themenkiste oder Kleinanzeigen','Zum Beispiel Kiste Küche, Kiste Deko, Kiste Schallplatten.','',11.4],['Verboten','Nie anbieten','Elfenbein, NS-Kennzeichen, Waffen, Munition, Medikamente.','dk',16.6]].map(r=>`
+<div class="row" ${a(r[4],'left')}><div class="card ${r[3]||''}" style="width:380px;display:flex;align-items:center;padding:0 34px;${r[3]?'':'border:3px solid #111'}"><div class="big"${r[3]==='dk'?' style="color:#FDBA2D"':''}>${r[0]}</div></div>
+<div class="card" style="flex:1;display:flex;align-items:center;gap:30px;padding:0 38px"><div class="big" style="flex:none">${r[1]}</div><div class="tx">${r[2]}</div></div></div>`).join('')}
+</div></div>`,
+caps:[[.9,3.8,'Bei jedem Fundstück steht zuerst die Frage: Was ist es ungefähr wert?'],[5.2,5.6,'Ab 50 Euro geht es in den Shop. Zwischen 20 und 50 nur, wenn es etwas Besonderes ist.'],[11.2,4.8,'Kleinkram wandert in Themenkisten, zum Beispiel Kiste Küche oder Kiste Schallplatten.'],[16.4,4.6,'Manches darf gar nicht verkauft werden. Im Zweifel fragen und nicht einstellen.']]},
+
+{name:'Kategorien',bars:8,html:head('Ordnung im Shop','Acht Kategorien, zwei Extras')+`
+<div class="bd"><div class="g" style="grid-template-columns:repeat(4,1fr);grid-template-rows:1fr 1fr 64px">
+${KAT.map((k,i)=>`<div class="card" style="display:flex;flex-direction:column;justify-content:center;padding:24px 30px" ${a((1.1+i*.32).toFixed(2),'pop')}><div style="font:700 36px/1.15 Quicksand,sans-serif">${k[0]}</div><div class="tx" style="font-size:25px;margin-top:8px">${k[1]}</div></div>`).join('')}
+<div style="grid-column:1 / 5;display:flex;gap:18px;align-items:center" ${a(9.8)}><span class="pill y">Neu eingetroffen</span><span class="pill y">Raritäten</span><span class="tx">füllen sich von selbst</span></div>
+</div></div>`,
+caps:[[.9,3.8,'Der Shop hat acht Hauptkategorien. Jedes Stück gehört in genau eine.'],[5.0,4.0,'Unterkategorien stehen in der Artikelliste und dienen im Shop als Filter.'],[9.6,4.2,'Neu eingetroffen und Raritäten füllen sich von selbst.'],[14.2,4.4,'Passt etwas nirgends hin, kommt es zu Sammeln und Kurioses.']]},
+
+{name:'Der Ablauf',bars:9,html:head('Fünf Schritte','Vom Fundstück zum Inserat')+`
+<div class="bd">
+<div style="position:absolute;left:120px;right:120px;top:36px;height:8px;background:#DAD8D1;border-radius:4px"></div>
+<div style="position:absolute;left:120px;right:120px;top:36px;height:8px;background:#111;border-radius:4px;transform-origin:0 50%" data-g="1.4,12.5"></div>
+<div class="g" style="grid-template-columns:repeat(5,1fr);position:relative">
+${[['Fotografieren','Bis zu 10 Fotos je Stück, benannt nach der Artikelnummer.',1.4],['Eintragen','Eine Zeile in der Artikelliste im Drive. Gelbe Spalten sind Pflicht.',4.4],['Freigeben','Status auf „Freigegeben“ stellen, wenn Zeile und Fotos vollständig sind.',7.6],['Einstellen','Claude schreibt den Text, ordnet die Fotos zu und legt den Artikel an.',10.8],['Online','Der Shop-Link steht in der Liste, der Status auf „Online“.',14.0]].map((s,i)=>`
+<div style="display:flex;flex-direction:column;align-items:center;gap:20px" ${a(s[2],'pop')}><div class="num" style="width:80px;height:80px${i===4?';background:#FDBA2D;color:#111':''}">${i+1}</div>
+<div class="card${i===4?' y':''}" style="flex:1;width:100%;text-align:left"><div class="big" style="font-size:38px">${s[0]}</div><div class="tx" style="margin-top:14px;font-size:28px${i===4?';color:#111':''}">${s[1]}</div></div></div>`).join('')}
+</div></div>`,
+caps:[[.9,4.6,'So kommt ein Stück in den Shop: fotografieren, eintragen, freigeben.'],[6.0,4.2,'Die Artikelliste liegt im Drive. Gelbe Spalten sind Pflicht.'],[10.6,5.0,'Steht der Status auf Freigegeben, legt Claude den Artikel im Shop an.'],[16.0,5.0,'Danach steht der Link in der Liste und der Status auf Online.']]},
+
+{name:'Fotos',bars:7,html:head('Wichtiger als jeder Text','Fotos entscheiden')+`
+<div class="bd"><div class="g" style="grid-template-columns:repeat(6,1fr);grid-template-rows:1fr 96px">
+${['01 Ganzes Stück','Rückseite','Boden','Mangel nah','Marke, Stempel','Mit Maßband'].map((p,i)=>`<div class="ph" style="${i===0?'outline:6px solid #FDBA2D;outline-offset:-6px;':''}${i===3?'background:#111;color:#FDBA2D;':''}" ${a((1.1+i*.5).toFixed(2),'pop')}>${p}</div>`).join('')}
+<div class="card" style="grid-column:1 / 7;display:flex;align-items:center;gap:34px;padding:0 34px" ${a(10.6)}><span class="tx" style="color:#111;font-weight:600">Heller, ruhiger Hintergrund</span><span class="tx">Tageslicht, kein Blitz</span><span class="tx">scharf, mindestens 1600 Pixel</span><span class="tx" style="font-family:monospace;color:#111">TR-0001_01.jpg</span></div>
+</div></div>`,
+caps:[[.9,4.0,'Fotos sind wichtiger als Text. Sammler wollen jedes Detail sehen.'],[5.3,4.6,'Jeder Mangel bekommt ein eigenes Nahfoto. Marken und Stempel auch.'],[10.4,5.6,'Foto 01 ist das Hauptfoto. Die Dateien heißen wie die Artikelnummer.']]},
+
+{name:'Texte',bars:8,html:head('Ehrlich und kurz','So schreiben wir')+`
+<div class="bd"><div class="row" style="height:100%">
+<div class="card" style="width:520px;display:flex;flex-direction:column;justify-content:center;gap:16px" ${a(1.0,'left')}>
+${['Titel','Kurzbeschreibung','Zustand','Maße','Hinweis'].map((x,i)=>`<div style="display:flex;align-items:center;gap:20px" ${a((1.3+i*.35).toFixed(2),'left')}><div class="num" style="width:56px;height:56px;font-size:28px">${i+1}</div><div class="big" style="font-size:38px">${x}</div></div>`).join('')}
+</div>
+<div class="card y" style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:18px" ${a(5.4)}><div class="k" style="color:#111">So</div>
+<div class="big" style="font-size:36px">Gebraucht, guter Zustand</div><div class="big" style="font-size:36px">Abplatzung am Rand, ca. 3 mm</div><div class="big" style="font-size:36px">Punze 800, ungeprüft</div><div class="big" style="font-size:36px">Zustand siehe Fotos</div></div>
+<div class="card dk" style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:18px" ${a(14.6)}><div class="k" style="color:#FDBA2D">Nicht so</div>
+<div class="big no" style="font-size:36px;color:#D9D7D0">wie neu</div><div class="big no" style="font-size:36px;color:#D9D7D0">Top Zustand</div><div class="big no" style="font-size:36px;color:#D9D7D0">selten, antik</div><div class="big no" style="font-size:36px;color:#D9D7D0">garantiert echt</div></div>
+</div></div>`,
+caps:[[.9,4.0,'Jeder Text hat fünf Teile: Titel, Kurzbeschreibung, Zustand, Maße, Hinweis.'],[5.2,4.0,'Mängel nennen wir immer. Das schafft Vertrauen und spart Rücksendungen.'],[9.6,4.6,'Echtheit, Material und Alter sichern wir nicht zu. Wir beschreiben, was wir sehen.'],[14.6,4.2,'Wörter wie selten, antik oder wie neu bleiben weg.']]},
+
+{name:'Die Produktseite',bars:9,html:head('Verkaufen ohne Druck','Die Produktseite')+`
+<div class="bd"><div class="row" style="height:100%">
+<div style="width:420px;display:flex;flex-direction:column;gap:14px" ${a(1.0,'left')}><div class="ph" style="flex:1">Hauptfoto 1 / 10</div><div style="display:grid;grid-template-columns:repeat(5,1fr);gap:10px">${[0,1,2,3,4].map(()=>'<div class="ph" style="height:70px;border-radius:12px;padding:0"></div>').join('')}</div></div>
+<div class="card" style="width:560px;display:flex;flex-direction:column;gap:14px;position:relative;padding:28px 32px" ${a(1.4,'left')}>
+<div style="display:flex;gap:10px"><span class="pill" style="height:44px;font-size:22px;background:#FFF1CC;padding:0 18px">Einzelstück</span></div>
+<div class="big" style="font-size:40px">Silbermünze im Etui</div>
+<div style="font:700 58px Quicksand,sans-serif;line-height:1">89,00 €</div>
+<div class="tx" style="font-size:22px">inkl. MwSt., zzgl. 5,99 € Versand</div>
+<div style="border:2px solid #E3E2DD;border-radius:16px;padding:12px 16px"><div style="font:600 24px Inter,sans-serif">Zustand: Gebraucht, guter Zustand</div><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px"><i style="height:10px;border-radius:5px;background:#111"></i><i style="height:10px;border-radius:5px;background:#111"></i><i style="height:10px;border-radius:5px;background:#E3E2DD"></i><i style="height:10px;border-radius:5px;background:#E3E2DD"></i></div></div>
+<div style="font:600 24px Inter,sans-serif;display:flex;align-items:center;gap:10px"><i style="width:14px;height:14px;border-radius:50%;background:#1E7A46"></i>Verfügbar, 1 Stück</div>
+<div style="height:70px;border-radius:999px;background:#FDBA2D;display:flex;align-items:center;justify-content:center;font:600 30px Inter,sans-serif">In die Kiste legen</div>
+${[[150,5.2],[258,7.0],[336,8.8],[392,10.6]].map((b,i)=>`<div class="num" style="position:absolute;right:-30px;top:${b[0]}px;width:60px;height:60px;font-size:30px;border:4px solid #F4F3EF" ${a(b[1],'pop')}>${i+1}</div>`).join('')}
+</div>
+<div style="flex:1;display:flex;flex-direction:column;gap:16px;justify-content:center;padding-left:26px">
+${[['Preis und Versand sofort sichtbar',5.2],['Zustand ehrlich, mit Skala',7.0],['Einzelstück: nur einmal da',8.8],['Ein großer Knopf, heißt „Kiste“',10.6]].map((c,i)=>`<div class="card" style="display:flex;align-items:center;gap:22px;padding:20px 28px" ${a(c[1],'right')}><div class="num" style="width:56px;height:56px;font-size:28px">${i+1}</div><div class="big" style="font-size:34px">${c[0]}</div></div>`).join('')}
+</div>
+</div></div>`,
+caps:[[.9,4.0,'Die Produktseite verkauft ohne Druck. Sie beantwortet die Fragen, an denen Käufe scheitern.'],[5.2,5.0,'Was kostet es mit Versand? In welchem Zustand ist es? Ist es noch da?'],[10.6,5.0,'Der Warenkorb heißt bei uns Kiste. Auf dem Handy bleibt der Knopf immer sichtbar.'],[16.0,4.8,'Preise sind Festpreise. Verhandelt wird nicht.']]},
+
+{name:'Versand und Rückgabe',bars:8,html:head('Nach dem Kauf','Bestellung, Versand, Rückgabe')+`
+<div class="bd"><div class="g" style="grid-template-columns:repeat(3,1fr);grid-template-rows:1fr 1fr">
+<div class="card y" ${a(1.0)}><div class="k" style="color:#111">Versand</div><div class="big" style="margin-top:14px;font-size:50px">5,99 €</div><div class="tx" style="color:#111">je Bestellung, ab 100 € frei</div></div>
+<div class="card" ${a(1.6)}><div class="k">Liefergebiet</div><div class="big" style="margin-top:14px">Deutschland und Österreich</div><div class="tx">Preis für Österreich noch offen</div></div>
+<div class="card" ${a(5.6)}><div class="k">Versandtage</div><div class="big" style="margin-top:14px;font-size:50px">Mo · Do · Fr</div><div class="tx">mit DHL, sorgfältig verpackt</div></div>
+<div class="card" ${a(10.4)}><div class="k">Widerruf</div><div class="big" style="margin-top:14px;font-size:50px">14 Tage</div><div class="tx">auch bei Gebrauchtem</div></div>
+<div class="card dk" ${a(11.2)}><div class="k" style="color:#FDBA2D">Lager und Retouren</div><div class="big" style="margin-top:14px">Untere Au 10</div><div class="tx">87600 Kaufbeuren · keine Abholung</div></div>
+<div class="card" ${a(15.2)}><div class="k">Bezahlen</div><div class="big" style="margin-top:14px;font-size:36px">PayPal · Klarna<br>Kreditkarte · Überweisung</div></div>
+</div></div>`,
+caps:[[.9,4.4,'Der Versand kostet 5,99 Euro, ab 100 Euro ist er frei. Wir liefern nach Deutschland und Österreich.'],[5.6,4.2,'Pakete gehen montags, donnerstags und freitags raus, sorgfältig verpackt.'],[10.2,4.6,'Kunden können 14 Tage widerrufen, auch bei Gebrauchtem. Retouren kommen ins Lager.'],[15.0,4.0,'Bezahlt wird mit PayPal, Klarna, Kreditkarte oder Überweisung.']]},
+
+{name:'Kunden ohne Anzeigen',bars:10,html:head('Sechs Bausteine, wirken nach Monaten statt Tagen','Kunden ohne bezahlte Anzeigen')+`
+<div class="bd"><div class="g" style="grid-template-columns:repeat(3,1fr);grid-template-rows:1fr 1fr">
+${[['Kategorieseiten','Jede Kategorie mit eigenem Text für Google.',5.2,''],['Ratgeber','Ein Artikel pro Woche, z. B. „Sammeltassen bestimmen“.',6.4,'y'],['Verkaufte Seiten bleiben','Als „Bereits gefunden“, mit ähnlichen Stücken.',10.0,''],['Newsletter','Alle zwei Wochen. Zur Anmeldung 5 € Gutschein.',14.4,''],['Instagram und Facebook','Fundstück der Woche, Blick ins Lager.',19.0,''],['Bewertungen','Nach jeder Bestellung um eine Shop-Bewertung bitten.',20.4,'']].map((c,i)=>`<div class="card ${c[3]}" style="display:flex;gap:24px;align-items:flex-start" ${a(c[2])}><div class="num">${i+1}</div><div><div class="big" style="font-size:38px">${c[0]}</div><div class="tx" style="margin-top:10px;font-size:28px${c[3]?';color:#111':''}">${c[1]}</div></div></div>`).join('')}
+</div></div>`,
+caps:[[.9,3.8,'Kunden sollen uns auch ohne bezahlte Anzeigen finden. Dafür gibt es sechs Bausteine.'],[5.0,4.6,'Jede Kategorie bekommt einen eigenen Text. Dazu kommt jede Woche ein Ratgeber-Artikel.'],[9.9,4.2,'Verkaufte Stücke bleiben als Seite stehen und führen zu ähnlichen Stücken.'],[14.3,4.4,'Alle zwei Wochen geht der Newsletter raus. Zur Anmeldung gibt es 5 Euro Gutschein.'],[18.9,4.7,'Instagram und Facebook zeigen Fundstücke. Nach jeder Bestellung bitten wir um eine Bewertung.']]},
+
+{name:'Die Woche',bars:7,html:head('Vorschlag, Versandtage sind fest','Die Woche bei TROEDLY')+`
+<div class="bd"><div class="g" style="grid-template-columns:repeat(5,1fr);grid-template-rows:1fr 76px">
+${[['Mo','Versand','Bestellungen vom Wochenende packen',1],['Di','Fotos und Liste','Bis zu 20 neue Stücke aufnehmen',0],['Mi','Einstellen','Neue Artikel online, Ratgeber-Artikel',0],['Do','Versand','Dazu Fundstück der Woche posten',1],['Fr','Versand','Lager aufräumen, Kisten packen',1]].map((d,i)=>`<div class="card${d[3]?' y':''}" style="display:flex;flex-direction:column;gap:12px" ${a((1.0+i*.5).toFixed(2))}><div class="k" style="color:#111;font-size:30px">${d[0]}</div><div class="big" style="font-size:40px">${d[1]}</div><div class="tx" style="font-size:27px${d[3]?';color:#111':''}">${d[2]}</div></div>`).join('')}
+<div class="card dk" style="grid-column:1 / 6;display:flex;align-items:center;gap:26px;padding:0 34px" ${a(11.0)}><div class="big" style="font-size:34px;color:#FDBA2D">Alle zwei Wochen</div><div class="tx">Newsletter „Frisch eingetroffen“ mit den neuen Stücken</div></div>
+</div></div>`,
+caps:[[.9,4.6,'So könnte eine Woche aussehen. Die Versandtage sind fest, der Rest ist ein Vorschlag.'],[6.0,4.4,'Bis zu 20 neue Stücke pro Woche: lieber wenige gute als viele schlechte.'],[10.9,5.2,'Wichtig ist der feste Rhythmus. Kunden und Google mögen Regelmäßigkeit.']]},
+
+{name:'Merksatz',bars:6,html:`
+<div style="position:absolute;inset:0;background:#FDBA2D"></div>
+<img src="logo.png" alt="" style="position:absolute;left:96px;top:50px;height:150px" ${a(.1,'none')}>
+<div style="position:absolute;left:110px;right:110px;top:250px">
+<div class="k" style="color:#111" ${a(.3)}>TROEDLY in drei Worten</div>
+<div style="font:700 136px/1.05 Quicksand,sans-serif;margin-top:22px"><span style="display:inline-block" ${a(.7)}>Ehrlich.</span> <span style="display:inline-block" ${a(1.5)}>Ruhig.</span> <span style="display:inline-block" ${a(2.3)}>Einzelstück.</span></div>
+<div class="card dk" style="margin-top:56px;display:inline-block;max-width:1500px" ${a(5.2)}><div class="big" style="font-size:46px">Würde sich das auf einem ruhigen Flohmarkt richtig anfühlen?</div><div class="tx" style="margin-top:10px">Wenn nein, lassen wir es.</div></div>
+</div>`,
+caps:[[.8,3.8,'Drei Worte fassen TROEDLY zusammen: ehrlich, ruhig, Einzelstück.'],[5.0,5.0,'Wenn du unsicher bist, frag dich: Würde sich das auf einem ruhigen Flohmarkt richtig anfühlen?'],[10.4,3.2,'Wenn nein, lassen wir es.']]}
+];
+const LEN=S.map(s=>s.bars),ST=[];let acc=0;S.forEach(s=>{ST.push(acc);acc+=s.bars*BAR});const TOTAL=acc;
+const root=document.getElementById('scenes');
+root.innerHTML=S.map(s=>`<div class="sc">${s.html}</div>`).join('');
+const scenes=[...root.children];
+const anims=scenes.map(el=>[...el.querySelectorAll('[data-t]')].map(e=>({e,t:+e.dataset.t,fx:e.dataset.fx})));
+const grows=scenes.map(el=>[...el.querySelectorAll('[data-g]')].map(e=>{const p=e.dataset.g.split(',');return{e,t:+p[0],d:+p[1]}}));
+const cap=document.getElementById('cap'),bar=document.getElementById('bar'),chap=document.getElementById('chap'),top_=document.getElementById('top');
+const cl=x=>Math.max(0,Math.min(1,x)),ease=x=>1-Math.pow(1-cl(x),3);
+let capKey='';
+function seek(T){
+  T=Math.max(0,Math.min(TOTAL-1e-4,T));let i=S.length-1;while(ST[i]>T)i--;
+  const t=T-ST[i],dur=S[i].bars*BAR;
+  scenes.forEach((el,j)=>{el.style.display=j===i?'block':'none'});
+  scenes[i].style.opacity=Math.min(i===0?1:cl(t/.45),i===S.length-1?cl((dur-t)/.8):cl((dur-t)/.35));
+  for(const x of anims[i]){const p=ease((t-x.t)/.7);x.e.style.opacity=p;
+    x.e.style.transform=x.fx==='left'?`translateX(${(p-1)*70}px)`:x.fx==='right'?`translateX(${(1-p)*70}px)`:x.fx==='pop'?`scale(${.82+.18*p})`:x.fx==='none'?'none':`translateY(${(1-p)*46}px)`}
+  for(const g of grows[i])g.e.style.transform=`scaleX(${cl((t-g.t)/g.d)})`;
+  const plain=i===0||i===S.length-1;
+  top_.style.opacity=plain?0:1;
+  chap.textContent=String(i).padStart(2,'0')+' / '+String(S.length-2).padStart(2,'0')+'  ·  '+S[i].name;
+  const c=S[i].caps.findIndex(c=>t>=c[0]&&t<c[0]+c[1]);
+  if(c<0){cap.style.opacity=0;capKey=''}else{
+    const [c0,cd,txt]=S[i].caps[c],key=i+'_'+c;
+    if(key!==capKey){capKey=key;cap.innerHTML='<div>'+txt.split(' ').map(w=>`<span>${w} </span>`).join('')+'</div>'}
+    const lt=t-c0,sp=[...cap.querySelectorAll('span')],step=Math.min(.11,cd*.42/sp.length);
+    cap.style.opacity=Math.min(cl(lt/.25),cl((cd-lt)/.3));
+    sp.forEach((s,n)=>{const p=ease((lt-.12-n*step)/.32);s.style.opacity=.18+.82*p;s.style.transform=`translateY(${(1-p)*10}px)`;s.style.color=p>0&&p<1?'#FDBA2D':'#fff'});
+  }
+  bar.style.transform=`scaleX(${T/TOTAL})`;
+}
+function fit(){const s=Math.min(innerWidth/1920,innerHeight/1080);document.getElementById('stage').style.transform=`translate(-50%,-50%) scale(${s})`}
+addEventListener('resize',fit);fit();
+const Q=new URLSearchParams(location.search);
+window.seek=seek;window.TOTAL=TOTAL;window.LEN=LEN;window.ST=ST;
+document.fonts.ready.then(()=>{seek(+Q.get('t')||0);window.READY=true;
+  if(!Q.get('render')&&!Q.get('t')){const t0=performance.now();(function loop(){seek(((performance.now()-t0)/1000)%TOTAL);requestAnimationFrame(loop)})()}});
+</script>
+</body>
+</html>
