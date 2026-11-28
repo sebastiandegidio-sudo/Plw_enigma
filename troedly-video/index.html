@@ -3,216 +3,315 @@
 <head>
 <meta charset="utf-8">
 <title>TROEDLY Erklärvideo</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Quicksand:wght@600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap">
 <style>
-html,body{margin:0;height:100%;background:#111;overflow:hidden}
-#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;background:#F4F3EF;font-family:Inter,sans-serif;color:#111;overflow:hidden}
+:root{--p:#F3EEE3;--p2:#E6DDCB;--k:#141414;--y:#FDBA2D;--g:#1F4A3F;--g2:#2B6657;--m:#5C5C58}
+html,body{margin:0;height:100%;background:#000;overflow:hidden}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;font-family:Inter,sans-serif;color:var(--k);overflow:hidden;background:var(--p)}
+#bg{position:absolute;inset:0}
+#deco{position:absolute;inset:0;pointer-events:none}
+#deco i{position:absolute;display:block;border-radius:50%;left:0;top:0}
+#disc{width:760px;height:760px;background:var(--y)}
+#ring{width:560px;height:560px;border:64px solid var(--g2);box-sizing:border-box;opacity:.55}
+#dash{width:300px;height:300px;border:6px dashed var(--k);box-sizing:border-box;opacity:.35}
 .sc{position:absolute;inset:0;display:none}
-.hd{position:absolute;left:110px;right:110px;top:150px}
-.k{font:600 26px Inter,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#5C5C58}
-.t{font:700 84px/1.05 Quicksand,sans-serif;margin:12px 0 0}
-.bd{position:absolute;left:110px;right:110px;top:320px;height:530px}
-.card{background:#fff;border-radius:28px;padding:32px 38px;box-sizing:border-box}
-.y{background:#FDBA2D}.dk{background:#111;color:#fff}
-.big{font:700 44px/1.15 Quicksand,sans-serif}
-.tx{font:500 30px/1.35 Inter,sans-serif;color:#3A3A37}
-.dk .tx{color:#D9D7D0}
-.num{width:72px;height:72px;border-radius:50%;background:#111;color:#FDBA2D;font:700 38px Quicksand,sans-serif;display:flex;align-items:center;justify-content:center;flex:none}
+.hd{position:absolute;left:110px;right:110px;top:146px}
+.k{font:700 26px Inter,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--m)}
+.t{font:400 104px/1.02 Anton,sans-serif;text-transform:uppercase;letter-spacing:.01em;margin:10px 0 0}
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding-top:.06em}
+.w>span{display:inline-block}
+.dkbg{color:#fff}.dkbg .k{color:var(--y)}.dkbg .hl{color:var(--y)}
+.hl{color:var(--g)}
+.bd{position:absolute;left:110px;right:110px;top:326px;height:524px}
+.card{background:#fff;color:var(--k);border-radius:28px;padding:30px 36px;box-sizing:border-box;box-shadow:0 14px 40px rgba(20,20,20,.10)}
+.y{background:var(--y)}.dk{background:var(--k);color:#fff}.gr{background:var(--g);color:#fff}
+.big{font:800 42px/1.15 Inter,sans-serif;letter-spacing:-.01em}
+.an{font:400 60px/1 Anton,sans-serif;letter-spacing:.01em}
+.tx{font:500 29px/1.35 Inter,sans-serif;color:#3A3A37}
+.dk .tx,.gr .tx{color:#DAD7CE}
+.num{width:72px;height:72px;border-radius:50%;background:var(--k);color:var(--y);font:400 38px Anton,sans-serif;display:flex;align-items:center;justify-content:center;flex:none}
 .g{display:grid;gap:22px;height:100%}
 .row{display:flex;gap:22px;align-items:stretch}
-.pill{display:inline-flex;align-items:center;height:60px;padding:0 28px;border-radius:999px;font:600 28px Inter,sans-serif;background:#fff}.pill.y{background:#FDBA2D}
-#top{position:absolute;left:110px;right:110px;top:40px;height:90px;display:flex;align-items:center;justify-content:space-between}
+.pill{display:inline-flex;align-items:center;height:60px;padding:0 28px;border-radius:999px;font:700 28px Inter,sans-serif;background:#fff;color:var(--k)}
+.pill.y{background:var(--y)}
+#top{position:absolute;left:110px;right:110px;top:36px;height:90px;display:flex;align-items:center;justify-content:space-between}
 #top img{height:92px}
-#chap{font:600 26px Inter,sans-serif;color:#5C5C58}
-#cap{position:absolute;left:150px;right:150px;bottom:54px;min-height:128px;background:#111;color:#fff;border-radius:28px;padding:22px 48px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;text-align:center;font:600 40px/1.3 Inter,sans-serif}
+#chap{font:700 24px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase}
+#cap{position:absolute;left:150px;right:150px;bottom:54px;min-height:128px;background:var(--k);color:#fff;border-radius:28px;padding:22px 48px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;text-align:center;font:600 40px/1.3 Inter,sans-serif;box-shadow:0 18px 50px rgba(0,0,0,.28)}
 #cap span{display:inline-block;white-space:pre}
-#bar{position:absolute;left:0;bottom:0;height:12px;background:#FDBA2D;width:100%;transform-origin:0 50%}
-#barbg{position:absolute;left:0;right:0;bottom:0;height:12px;background:#DAD8D1}
-.ph{background:#E2DFD7;border-radius:20px;display:flex;align-items:flex-end;padding:18px 20px;box-sizing:border-box;font:600 26px Inter,sans-serif;color:#3A3A37}
-.no{text-decoration:line-through;text-decoration-thickness:3px;color:#5C5C58}
+#bar{position:absolute;left:0;bottom:0;height:12px;background:var(--y);width:100%;transform-origin:0 50%}
+#barbg{position:absolute;left:0;right:0;bottom:0;height:12px;background:rgba(20,20,20,.18)}
+.wp{position:absolute;inset:0;transform:translateX(100%)}
+.ph{background:var(--p2);border-radius:20px;display:flex;align-items:flex-end;padding:18px 20px;box-sizing:border-box;font:700 26px Inter,sans-serif;color:#3A3A37}
+.no{text-decoration:line-through;text-decoration-thickness:4px;text-decoration-color:var(--y)}
+.sw{border-radius:26px;padding:26px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:flex-end;box-shadow:0 18px 44px rgba(20,20,20,.22);backface-visibility:hidden}
+.sw b{font:400 44px/1.05 Anton,sans-serif;letter-spacing:.01em;font-weight:400}
+.sw em{font:500 22px 'JetBrains Mono',monospace;font-style:normal;margin-top:12px;letter-spacing:.06em}
+.sw u{display:block;width:44px;height:3px;background:currentColor;margin-top:14px;text-decoration:none;opacity:.7}
+.sw small{font:600 22px Inter,sans-serif;margin-top:10px;opacity:.85}
 </style>
 </head>
 <body>
 <div id="stage">
+<div id="bg"></div>
+<div id="deco"><i id="disc"></i><i id="ring"></i><i id="dash"></i></div>
 <div id="scenes"></div>
 <div id="top"><img src="logo.png" alt="Troedly Stöbermarkt"><div id="chap"></div></div>
 <div id="cap"></div>
 <div id="barbg"></div><div id="bar"></div>
+<div class="wp" id="w1" style="background:#1F4A3F"></div><div class="wp" id="w2" style="background:#FDBA2D"></div>
 </div>
 <script>
 const BAR=2.4;
 const a=(t,fx)=>`data-t="${t}" data-fx="${fx||'up'}"`;
-const head=(k,t)=>`<div class="hd"><div class="k" ${a(.2)}>${k}</div><div class="t" ${a(.45)}>${t}</div></div>`;
+const words=(t,t0,st)=>t.split(' ').map((w,i)=>{const h=w[0]==='*';return `<span class="w"><span${h?' class="hl"':''} ${a((t0+i*st).toFixed(2),'rise')}>${h?w.slice(1):w}</span></span>`}).join(' ');
+const head=(k,t)=>`<div class="hd"><div class="k" ${a(.55,'left')}>${k}</div><div class="t">${words(t,.65,.09)}</div></div>`;
 const KAT=[['Deko & Wohnen','Vasen, Figuren, Lampen'],['Kunst & Bilder','Gemälde, Drucke, Grafiken'],['Porzellan, Glas & Küche','Geschirr, Sammeltassen, Kristall'],['Münzen & Briefmarken','Münzen, Medaillen, Marken'],['Sammeln & Kurioses','Modellautos, Spielzeug, Reklame'],['Schmuck & Uhren','Schmuck, Armband- und Taschenuhren'],['Bücher & Musik','Bücher, Schallplatten, Noten'],['Technik & Werkzeug','Kameras, Radios, Werkzeug']];
+// d: Lage der Deko-Formen je Szene: [Scheibe x,y,Größe, Ring x,y,Größe, Strichkreis x,y]
 const S=[
-{name:'Start',bars:4,html:`
-<div style="position:absolute;inset:0;background:#FDBA2D"></div>
-<img src="logo.png" alt="" style="position:absolute;left:96px;top:60px;height:170px" ${a(.1,'none')}>
-<div style="position:absolute;left:110px;top:290px;right:110px">
-<div class="k" style="color:#111" ${a(.3)}>Konzept, Ablauf und Regeln</div>
-<div style="font:700 150px/1 Quicksand,sans-serif;margin-top:22px" ${a(.6)}>So funktioniert<br>TROEDLY</div>
-<div style="font:600 44px Inter,sans-serif;margin-top:40px" ${a(1.3)}>In vier Minuten, für dich und das ganze Team</div>
+{name:'Start',bars:4,bg:'g',dk:1,d:[1180,160,1.25, 1500,-240,1, 980,760],html:`
+<img src="logo.png" alt="" style="position:absolute;left:96px;top:56px;height:170px" ${a(.5,'drop')}>
+<div style="position:absolute;left:110px;top:270px;right:110px">
+<div class="k" ${a(.9,'left')}>Konzept, Farben, Ablauf, Regeln</div>
+<div style="font:400 190px/.98 Anton,sans-serif;text-transform:uppercase;margin-top:18px">${words('So funktioniert',1.0,.16)}<br>${words('*TROEDLY.',1.5,.1)}</div>
+<div style="font:600 42px Inter,sans-serif;margin-top:34px;color:#DAD7CE" ${a(2.3)}>In gut vier Minuten, für dich und das ganze Team</div>
 </div>`,
-caps:[[.8,4.2,'Dieses Video erklärt TROEDLY: was wir verkaufen, wie ein Artikel online geht und wie Kunden uns finden.'],[5.3,3.8,'Es ist für dich und für alle, die im Lager und am Shop mitarbeiten.']]},
+caps:[[1.0,4.0,'Dieses Video erklärt TROEDLY: was wir verkaufen, wie ein Artikel online geht und wie Kunden uns finden.'],[5.3,3.8,'Es ist für dich und für alle, die im Lager und am Shop mitarbeiten.']]},
 
-{name:'Was ist TROEDLY?',bars:6,html:head('Die Idee','Was ist TROEDLY?')+`
-<div class="bd"><div class="g" style="grid-template-columns:repeat(3,1fr);grid-template-rows:390px 1fr">
-<div class="card" ${a(1.2)}><div class="num">1</div><div class="big" style="margin-top:26px">Online-Stöbermarkt</div><div class="tx" style="margin-top:12px">Ein eigener Shop unter troedly.de, aufgeräumt wie ein guter Flohmarktstand.</div></div>
-<div class="card" ${a(2.6)}><div class="num">2</div><div class="big" style="margin-top:26px">Aus Haushalts&shy;auflösungen</div><div class="tx" style="margin-top:12px">Gebrauchte Dinge mit Charakter. Selten auch original verpackte Neuware.</div></div>
-<div class="card y" ${a(4.0)}><div class="num">3</div><div class="big" style="margin-top:26px">Jedes Stück einmal</div><div class="tx" style="margin-top:12px;color:#111">Fast alles sind Einzelstücke. Was verkauft ist, ist weg.</div></div>
-<div class="card dk" style="grid-column:1 / 4;display:flex;align-items:center;gap:36px;padding:0 38px" ${a(9.3)}><div class="big" style="color:#FDBA2D;flex:none">Eigene Marke</div><div class="tx">Eigener Name, eigene Adresse, eigene E-Mail. Platzwerk kommt im Shop und in Kunden-Mails nicht vor.</div></div>
+{name:'Was ist TROEDLY?',bars:6,d:[1500,640,1,-330,300,1,1650,330],html:head('Die Idee','Was ist *TROEDLY?')+`
+<div class="bd"><div class="g" style="grid-template-columns:repeat(3,1fr);grid-template-rows:384px 1fr">
+<div class="card" ${a(1.3,'flyL')}><div class="num">1</div><div class="big" style="margin-top:24px">Online-Stöbermarkt</div><div class="tx" style="margin-top:12px">Ein eigener Shop unter troedly.de, aufgeräumt wie ein guter Flohmarktstand.</div></div>
+<div class="card" ${a(2.7,'drop')}><div class="num">2</div><div class="big" style="margin-top:24px">Aus Haushalts&shy;auflösungen</div><div class="tx" style="margin-top:12px">Gebrauchte Dinge mit Charakter. Selten auch original verpackte Neuware.</div></div>
+<div class="card y" ${a(4.1,'flyR')}><div class="num">3</div><div class="big" style="margin-top:24px">Jedes Stück einmal</div><div class="tx" style="margin-top:12px;color:#141414">Fast alles sind Einzelstücke. Was verkauft ist, ist weg.</div></div>
+<div class="card gr" style="grid-column:1 / 4;display:flex;align-items:center;gap:36px;padding:0 38px" ${a(9.3,'up')}><div class="an" style="color:#FDBA2D;flex:none;font-size:52px">EIGENE MARKE</div><div class="tx">Eigener Name, eigene Adresse, eigene E-Mail. Platzwerk kommt im Shop und in Kunden-Mails nicht vor.</div></div>
 </div></div>`,
-caps:[[.9,3.9,'TROEDLY ist ein Online-Stöbermarkt für gebrauchte Dinge aus Haushaltsauflösungen.'],[5.0,3.6,'Fast alles sind Einzelstücke. Was verkauft ist, ist weg.'],[9.0,4.9,'TROEDLY ist eine eigene Marke. Im Shop und in E-Mails an Kunden kommt Platzwerk nicht vor.']]},
+caps:[[1.0,3.8,'TROEDLY ist ein Online-Stöbermarkt für gebrauchte Dinge aus Haushaltsauflösungen.'],[5.0,3.6,'Fast alles sind Einzelstücke. Was verkauft ist, ist weg.'],[9.0,4.9,'TROEDLY ist eine eigene Marke. Im Shop und in E-Mails an Kunden kommt Platzwerk nicht vor.']]},
 
-{name:'Käufer und Preise',bars:7,html:head('Zielgruppe und Preisniveau','Für wen und zu welchem Preis?')+`
+{name:'Die Farben',bars:8,bg:'k',dk:1,d:[-420,620,1,1640,360,0.9,900,820],html:head('Vier Farben, jede mit einer Aufgabe','Die *Farbwelt')+`
+<div class="bd">
+<div style="position:absolute;left:0;top:0;display:flex;gap:20px">
+${[['Pergament','#F3EEE3','Grund','#F3EEE3','#141414',1.4],['Kohle&shy;schwarz','#141414','Schrift','#2A2A2A','#fff',2.0],['Patina&shy;grün','#1F4A3F','Vertrauen','#1F4A3F','#fff',2.6],['Trödel&shy;gelb','#FDBA2D','Der Kick','#FDBA2D','#141414',3.2]].map(c=>`<div class="sw" style="width:226px;height:330px;background:${c[3]};color:${c[4]}" ${a(c[5],'flip')}><b>${c[0]}</b><u></u><em>${c[1]}</em><small>${c[2]}</small></div>`).join('')}
+</div>
+<div style="position:absolute;left:0;top:372px;width:964px">
+<div style="display:flex;height:76px;border-radius:18px;overflow:hidden;transform-origin:0 50%;font:800 26px Inter,sans-serif" data-g="6.0,1.6">
+<div style="width:60%;background:#F3EEE3;color:#141414;display:flex;align-items:center;padding-left:24px">60 % Pergament</div>
+<div style="width:30%;background:#1F4A3F;color:#fff;display:flex;align-items:center;padding-left:20px">30 % Grün, Schwarz</div>
+<div style="width:10%;background:#FDBA2D;color:#141414;display:flex;align-items:center;justify-content:center">10 %</div>
+</div>
+<div class="tx" style="color:#DAD7CE;margin-top:18px" ${a(7.6)}>Viel Ruhe, wenig Gelb. So fällt der Blick auf den Knopf zum Kaufen.</div>
+</div>
+<div style="position:absolute;right:0;top:0;width:690px;height:524px;border-radius:28px;overflow:hidden;background:#1F4A3F;box-shadow:0 24px 60px rgba(0,0,0,.45)" ${a(10.2,'flyR')}>
+<div style="height:64px;background:#F3EEE3;display:flex;align-items:center;gap:26px;padding:0 26px;font:700 17px Inter,sans-serif;color:#141414;letter-spacing:.1em"><img src="logo.png" alt="" style="height:54px"><span>DEKO</span><span>KUNST</span><span>MÜNZEN</span><span style="margin-left:auto;background:#FDBA2D;border-radius:999px;padding:8px 16px;letter-spacing:0">Kiste (0)</span></div>
+<div style="padding:40px 38px">
+<div style="font:700 17px Inter,sans-serif;letter-spacing:.18em;color:#FDBA2D">GEBRAUCHTES MIT CHARAKTER</div>
+<div style="font:400 104px/.98 Anton,sans-serif;color:#fff;margin-top:14px">JEDES STÜCK<br><span style="color:#FDBA2D">NUR EINMAL.</span></div>
+<div style="font:500 22px/1.4 Inter,sans-serif;color:#DAD7CE;margin-top:18px;max-width:440px">Einzelstücke aus Haushaltsauflösungen, ehrlich beschrieben.</div>
+<div style="display:inline-flex;align-items:center;height:60px;padding:0 30px;border-radius:999px;background:#FDBA2D;color:#141414;font:700 22px Inter,sans-serif;margin-top:24px" ${a(15.0,'pop')}>Jetzt stöbern</div>
+</div></div>
+</div>`,
+caps:[[1.0,4.0,'TROEDLY bekommt vier feste Farben. Jede hat genau eine Aufgabe.'],[5.4,4.4,'Pergament ist der ruhige Grund. Kohleschwarz trägt die Schrift.'],[10.0,4.2,'Patinagrün steht für Vertrauen und für alles Besondere.'],[14.4,4.5,'Trödelgelb ist der Kick. Es gehört nur dem Knopf zum Kaufen und der Kiste.']]},
+
+{name:'Käufer und Preise',bars:7,d:[1480,600,1,-330,330,1,60,860],html:head('Zielgruppe und Preisniveau','Für wen, zu welchem *Preis?')+`
 <div class="bd"><div class="row" style="height:100%">
 <div style="flex:1;display:flex;flex-direction:column;gap:22px">
-<div class="card y" style="flex:1.4;min-height:0;display:flex;gap:28px;align-items:center;padding:20px 34px" ${a(1.2,'left')}><div class="num">1</div><div><div class="big">Sammler</div><div class="tx" style="color:#111">Münzen, Marken, Porzellan, Uhren. Suchen gezielt und kennen sich aus.</div></div></div>
-<div class="card" style="flex:1;min-height:0;display:flex;gap:28px;align-items:center;padding:20px 34px" ${a(2.2,'left')}><div class="num">2</div><div><div class="big">Deko-Liebhaber</div><div class="tx">Einzelstücke fürs Zuhause.</div></div></div>
-<div class="card" style="flex:1;min-height:0;display:flex;gap:28px;align-items:center;padding:20px 34px" ${a(3.0,'left')}><div class="num">3</div><div><div class="big">Stöberer</div><div class="tx">Schauen, was neu ist.</div></div></div>
+<div class="card y" style="flex:1.4;min-height:0;display:flex;gap:28px;align-items:center;padding:20px 34px" ${a(1.3,'flyL')}><div class="num">1</div><div><div class="big">Sammler</div><div class="tx" style="color:#141414">Münzen, Marken, Porzellan, Uhren. Suchen gezielt und kennen sich aus.</div></div></div>
+<div class="card" style="flex:1;min-height:0;display:flex;gap:28px;align-items:center;padding:20px 34px" ${a(2.2,'flyL')}><div class="num">2</div><div><div class="big">Deko-Liebhaber</div><div class="tx">Einzelstücke fürs Zuhause.</div></div></div>
+<div class="card" style="flex:1;min-height:0;display:flex;gap:28px;align-items:center;padding:20px 34px" ${a(3.0,'flyL')}><div class="num">3</div><div><div class="big">Stöberer</div><div class="tx">Schauen, was neu ist.</div></div></div>
 </div>
-<div class="card" style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:26px" ${a(9.6,'right')}>
+<div class="card" style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:24px" ${a(9.6,'flyR')}>
 <div class="big">Was kommt in den Shop?</div>
-<div style="display:flex;height:96px;border-radius:20px;overflow:hidden;font:700 34px Quicksand,sans-serif">
-<div style="width:20%;background:#DAD8D1;display:flex;align-items:center;justify-content:center;color:#5C5C58" ${a(10.4,'none')}>nein</div>
-<div style="width:28%;background:#FFE7A8;display:flex;align-items:center;justify-content:center" ${a(11.0,'none')}>selten</div>
-<div style="width:52%;background:#FDBA2D;display:flex;align-items:center;justify-content:center" ${a(11.6,'none')}>Kernsortiment</div>
+<div style="display:flex;height:100px;border-radius:20px;overflow:hidden;font:400 38px Anton,sans-serif;transform-origin:0 50%" data-g="10.4,1.5">
+<div style="width:20%;background:#DAD7CE;display:flex;align-items:center;justify-content:center;color:#5C5C58">NEIN</div>
+<div style="width:28%;background:#FFE3A0;display:flex;align-items:center;justify-content:center">SELTEN</div>
+<div style="width:52%;background:#FDBA2D;display:flex;align-items:center;justify-content:center">KERNSORTIMENT</div>
 </div>
-<div style="display:flex;font:600 30px Inter,sans-serif;color:#3A3A37"><div style="width:20%">unter 20 €</div><div style="width:28%">20 bis 50 €</div><div style="width:52%">ab 50 €</div></div>
-<div class="tx">Festpreise. Mittleres Preisniveau, ausgewählte Stücke statt Masse.</div>
+<div style="display:flex;font:700 30px Inter,sans-serif;color:#3A3A37" ${a(11.8)}><div style="width:20%">unter 20 €</div><div style="width:28%">20 bis 50 €</div><div style="width:52%">ab 50 €</div></div>
+<div class="tx" ${a(12.6)}>Festpreise. Mittleres Preisniveau, ausgewählte Stücke statt Masse.</div>
 </div>
 </div></div>`,
-caps:[[.9,3.8,'Die wichtigsten Käufer sind Sammler. Sie suchen gezielt und kennen sich aus.'],[5.0,3.8,'Deshalb zählen genaue Angaben, gute Detailfotos und keine Übertreibung.'],[9.4,6.6,'In den Shop kommen vor allem Stücke ab 50 Euro. Unter 20 Euro lohnt sich der Aufwand nicht.']]},
+caps:[[1.0,3.7,'Die wichtigsten Käufer sind Sammler. Sie suchen gezielt und kennen sich aus.'],[5.0,3.8,'Deshalb zählen genaue Angaben, gute Detailfotos und keine Übertreibung.'],[9.4,6.6,'In den Shop kommen vor allem Stücke ab 50 Euro. Unter 20 Euro lohnt sich der Aufwand nicht.']]},
 
-{name:'Shop oder nicht?',bars:9,html:head('Die erste Entscheidung im Lager','Kommt das Stück in den Shop?')+`
+{name:'Shop oder nicht?',bars:9,bg:'g',dk:1,d:[-400,640,1,1620,380,1.1,1690,820],html:head('Die erste Entscheidung im Lager','Kommt das Stück in den *Shop?')+`
 <div class="bd"><div class="g" style="grid-template-rows:repeat(4,1fr)">
-${[['Ab 50 €','In den Shop','Fotografieren und in die Artikelliste eintragen.','y',5.4],['20 bis 50 €','Nur wenn besonders','Sammlerstück, Marke oder etwas, das auffällt.','',8.0],['Unter 20 €','Themenkiste oder Kleinanzeigen','Zum Beispiel Kiste Küche, Kiste Deko, Kiste Schallplatten.','',11.4],['Verboten','Nie anbieten','Elfenbein, NS-Kennzeichen, Waffen, Munition, Medikamente.','dk',16.6]].map(r=>`
-<div class="row" ${a(r[4],'left')}><div class="card ${r[3]||''}" style="width:380px;display:flex;align-items:center;padding:0 34px;${r[3]?'':'border:3px solid #111'}"><div class="big"${r[3]==='dk'?' style="color:#FDBA2D"':''}>${r[0]}</div></div>
+${[['AB 50 €','In den Shop','Fotografieren und in die Artikelliste eintragen.','y',5.4,'flyL'],['20 BIS 50 €','Nur wenn besonders','Sammlerstück, Marke oder etwas, das auffällt.','',8.0,'flyR'],['UNTER 20 €','Themenkiste oder Kleinanzeigen','Zum Beispiel Kiste Küche, Kiste Deko, Kiste Schallplatten.','',11.4,'flyL'],['VERBOTEN','Nie anbieten','Elfenbein, NS-Kennzeichen, Waffen, Munition, Medikamente.','dk',16.6,'flyR']].map(r=>`
+<div class="row" ${a(r[4],r[5])}><div class="card ${r[3]||''}" style="width:380px;display:flex;align-items:center;padding:0 34px"><div class="an" style="font-size:50px${r[3]==='dk'?';color:#FDBA2D':''}">${r[0]}</div></div>
 <div class="card" style="flex:1;display:flex;align-items:center;gap:30px;padding:0 38px"><div class="big" style="flex:none">${r[1]}</div><div class="tx">${r[2]}</div></div></div>`).join('')}
 </div></div>`,
-caps:[[.9,3.8,'Bei jedem Fundstück steht zuerst die Frage: Was ist es ungefähr wert?'],[5.2,5.6,'Ab 50 Euro geht es in den Shop. Zwischen 20 und 50 nur, wenn es etwas Besonderes ist.'],[11.2,4.8,'Kleinkram wandert in Themenkisten, zum Beispiel Kiste Küche oder Kiste Schallplatten.'],[16.4,4.6,'Manches darf gar nicht verkauft werden. Im Zweifel fragen und nicht einstellen.']]},
+caps:[[1.0,3.7,'Bei jedem Fundstück steht zuerst die Frage: Was ist es ungefähr wert?'],[5.2,5.6,'Ab 50 Euro geht es in den Shop. Zwischen 20 und 50 nur, wenn es etwas Besonderes ist.'],[11.2,4.8,'Kleinkram wandert in Themenkisten, zum Beispiel Kiste Küche oder Kiste Schallplatten.'],[16.4,4.6,'Manches darf gar nicht verkauft werden. Im Zweifel fragen und nicht einstellen.']]},
 
-{name:'Kategorien',bars:8,html:head('Ordnung im Shop','Acht Kategorien, zwei Extras')+`
+{name:'Kategorien',bars:8,d:[1500,620,1,-340,340,1,1700,300],html:head('Ordnung im Shop','Acht Kategorien, *zwei Extras')+`
 <div class="bd"><div class="g" style="grid-template-columns:repeat(4,1fr);grid-template-rows:1fr 1fr 64px">
-${KAT.map((k,i)=>`<div class="card" style="display:flex;flex-direction:column;justify-content:center;padding:24px 30px" ${a((1.1+i*.32).toFixed(2),'pop')}><div style="font:700 36px/1.15 Quicksand,sans-serif">${k[0]}</div><div class="tx" style="font-size:25px;margin-top:8px">${k[1]}</div></div>`).join('')}
-<div style="grid-column:1 / 5;display:flex;gap:18px;align-items:center" ${a(9.8)}><span class="pill y">Neu eingetroffen</span><span class="pill y">Raritäten</span><span class="tx">füllen sich von selbst</span></div>
+${KAT.map((k,i)=>`<div class="card" style="display:flex;flex-direction:column;justify-content:center;padding:24px 30px" ${a((1.2+i*.3).toFixed(2),i%2?'drop':'pop')}><div style="font:800 34px/1.15 Inter,sans-serif">${k[0]}</div><div class="tx" style="font-size:25px;margin-top:8px">${k[1]}</div></div>`).join('')}
+<div style="grid-column:1 / 5;display:flex;gap:18px;align-items:center"><span class="pill y" ${a(9.8,'flyL')}>Neu eingetroffen</span><span class="pill gr" style="background:#1F4A3F;color:#fff" ${a(10.2,'flyL')}>Raritäten</span><span class="tx" ${a(10.8)}>füllen sich von selbst</span></div>
 </div></div>`,
-caps:[[.9,3.8,'Der Shop hat acht Hauptkategorien. Jedes Stück gehört in genau eine.'],[5.0,4.0,'Unterkategorien stehen in der Artikelliste und dienen im Shop als Filter.'],[9.6,4.2,'Neu eingetroffen und Raritäten füllen sich von selbst.'],[14.2,4.4,'Passt etwas nirgends hin, kommt es zu Sammeln und Kurioses.']]},
+caps:[[1.0,3.7,'Der Shop hat acht Hauptkategorien. Jedes Stück gehört in genau eine.'],[5.0,4.0,'Unterkategorien stehen in der Artikelliste und dienen im Shop als Filter.'],[9.6,4.2,'Neu eingetroffen und Raritäten füllen sich von selbst.'],[14.2,4.4,'Passt etwas nirgends hin, kommt es zu Sammeln und Kurioses.']]},
 
-{name:'Der Ablauf',bars:9,html:head('Fünf Schritte','Vom Fundstück zum Inserat')+`
+{name:'Der Ablauf',bars:9,d:[-380,640,1,1640,360,1,1700,820],html:head('Fünf Schritte','Vom Fundstück zum *Inserat')+`
 <div class="bd">
-<div style="position:absolute;left:120px;right:120px;top:36px;height:8px;background:#DAD8D1;border-radius:4px"></div>
-<div style="position:absolute;left:120px;right:120px;top:36px;height:8px;background:#111;border-radius:4px;transform-origin:0 50%" data-g="1.4,12.5"></div>
+<div style="position:absolute;left:150px;right:150px;top:36px;height:8px;background:#CFC6B2;border-radius:4px"></div>
+<div style="position:absolute;left:150px;right:150px;top:36px;height:8px;background:#141414;border-radius:4px;transform-origin:0 50%" data-g="1.6,12.6"></div>
+<div style="position:absolute;left:124px;top:8px;width:64px;height:64px;border-radius:14px;background:#FDBA2D;border:5px solid #141414;box-sizing:border-box;z-index:3;display:flex;align-items:center;justify-content:center" data-mv="1400,0,1.6,12.6,lin"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#141414" stroke-width="2.4" stroke-linejoin="round"><path d="M3 8l9-5 9 5v9l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v9"/></svg></div>
 <div class="g" style="grid-template-columns:repeat(5,1fr);position:relative">
-${[['Fotografieren','Bis zu 10 Fotos je Stück, benannt nach der Artikelnummer.',1.4],['Eintragen','Eine Zeile in der Artikelliste im Drive. Gelbe Spalten sind Pflicht.',4.4],['Freigeben','Status auf „Freigegeben“ stellen, wenn Zeile und Fotos vollständig sind.',7.6],['Einstellen','Claude schreibt den Text, ordnet die Fotos zu und legt den Artikel an.',10.8],['Online','Der Shop-Link steht in der Liste, der Status auf „Online“.',14.0]].map((s,i)=>`
-<div style="display:flex;flex-direction:column;align-items:center;gap:20px" ${a(s[2],'pop')}><div class="num" style="width:80px;height:80px${i===4?';background:#FDBA2D;color:#111':''}">${i+1}</div>
-<div class="card${i===4?' y':''}" style="flex:1;width:100%;text-align:left"><div class="big" style="font-size:38px">${s[0]}</div><div class="tx" style="margin-top:14px;font-size:28px${i===4?';color:#111':''}">${s[1]}</div></div></div>`).join('')}
+${[['Fotografieren','Bis zu 10 Fotos je Stück, benannt nach der Artikelnummer.',1.6],['Eintragen','Eine Zeile in der Artikelliste im Drive. Gelbe Spalten sind Pflicht.',4.6],['Freigeben','Status auf „Freigegeben“ stellen, wenn Zeile und Fotos vollständig sind.',7.8],['Einstellen','Claude schreibt den Text, ordnet die Fotos zu und legt den Artikel an.',11.0],['Online','Der Shop-Link steht in der Liste, der Status auf „Online“.',14.2]].map((s,i)=>`
+<div style="display:flex;flex-direction:column;align-items:center;gap:20px"><div class="num" style="width:80px;height:80px${i===4?';background:#1F4A3F':''}" ${a(s[2],'pop')}>${i+1}</div>
+<div class="card${i===4?' gr':''}" style="flex:1;width:100%;text-align:left" ${a((s[2]+.15).toFixed(2),'drop')}><div class="big" style="font-size:37px${i===4?';color:#FDBA2D':''}">${s[0]}</div><div class="tx" style="margin-top:14px;font-size:28px">${s[1]}</div></div></div>`).join('')}
 </div></div>`,
-caps:[[.9,4.6,'So kommt ein Stück in den Shop: fotografieren, eintragen, freigeben.'],[6.0,4.2,'Die Artikelliste liegt im Drive. Gelbe Spalten sind Pflicht.'],[10.6,5.0,'Steht der Status auf Freigegeben, legt Claude den Artikel im Shop an.'],[16.0,5.0,'Danach steht der Link in der Liste und der Status auf Online.']]},
+caps:[[1.0,4.5,'So kommt ein Stück in den Shop: fotografieren, eintragen, freigeben.'],[6.0,4.2,'Die Artikelliste liegt im Drive. Gelbe Spalten sind Pflicht.'],[10.6,5.0,'Steht der Status auf Freigegeben, legt Claude den Artikel im Shop an.'],[16.0,5.0,'Danach steht der Link in der Liste und der Status auf Online.']]},
 
-{name:'Fotos',bars:7,html:head('Wichtiger als jeder Text','Fotos entscheiden')+`
+{name:'Fotos',bars:7,bg:'k',dk:1,d:[1440,620,1.1,-330,340,1,1720,330],html:head('Wichtiger als jeder Text','Fotos *entscheiden')+`
 <div class="bd"><div class="g" style="grid-template-columns:repeat(6,1fr);grid-template-rows:1fr 96px">
-${['01 Ganzes Stück','Rückseite','Boden','Mangel nah','Marke, Stempel','Mit Maßband'].map((p,i)=>`<div class="ph" style="${i===0?'outline:6px solid #FDBA2D;outline-offset:-6px;':''}${i===3?'background:#111;color:#FDBA2D;':''}" ${a((1.1+i*.5).toFixed(2),'pop')}>${p}</div>`).join('')}
-<div class="card" style="grid-column:1 / 7;display:flex;align-items:center;gap:34px;padding:0 34px" ${a(10.6)}><span class="tx" style="color:#111;font-weight:600">Heller, ruhiger Hintergrund</span><span class="tx">Tageslicht, kein Blitz</span><span class="tx">scharf, mindestens 1600 Pixel</span><span class="tx" style="font-family:monospace;color:#111">TR-0001_01.jpg</span></div>
+${['01 Ganzes Stück','Rückseite','Boden','Mangel nah','Marke, Stempel','Mit Maßband'].map((p,i)=>`<div class="ph" style="background:#F3EEE3;${i===0?'outline:8px solid #FDBA2D;outline-offset:-8px;':''}${i===3?'background:#FDBA2D;color:#141414;':''}" ${a((1.2+i*.5).toFixed(2),'flip')}>${p}</div>`).join('')}
+<div class="card" style="grid-column:1 / 7;display:flex;align-items:center;gap:34px;padding:0 34px" ${a(10.6,'up')}><span class="tx" style="color:#141414;font-weight:700">Heller, ruhiger Hintergrund</span><span class="tx">Tageslicht, kein Blitz</span><span class="tx">scharf, mindestens 1600 Pixel</span><span class="tx" style="font-family:'JetBrains Mono',monospace;color:#141414">TR-0001_01.jpg</span></div>
 </div></div>`,
-caps:[[.9,4.0,'Fotos sind wichtiger als Text. Sammler wollen jedes Detail sehen.'],[5.3,4.6,'Jeder Mangel bekommt ein eigenes Nahfoto. Marken und Stempel auch.'],[10.4,5.6,'Foto 01 ist das Hauptfoto. Die Dateien heißen wie die Artikelnummer.']]},
+caps:[[1.0,3.9,'Fotos sind wichtiger als Text. Sammler wollen jedes Detail sehen.'],[5.3,4.6,'Jeder Mangel bekommt ein eigenes Nahfoto. Marken und Stempel auch.'],[10.4,5.6,'Foto 01 ist das Hauptfoto. Die Dateien heißen wie die Artikelnummer.']]},
 
-{name:'Texte',bars:8,html:head('Ehrlich und kurz','So schreiben wir')+`
+{name:'Texte',bars:8,d:[-420,600,1,1640,380,1,900,900],html:head('Ehrlich und kurz','So *schreiben wir')+`
 <div class="bd"><div class="row" style="height:100%">
-<div class="card" style="width:520px;display:flex;flex-direction:column;justify-content:center;gap:16px" ${a(1.0,'left')}>
-${['Titel','Kurzbeschreibung','Zustand','Maße','Hinweis'].map((x,i)=>`<div style="display:flex;align-items:center;gap:20px" ${a((1.3+i*.35).toFixed(2),'left')}><div class="num" style="width:56px;height:56px;font-size:28px">${i+1}</div><div class="big" style="font-size:38px">${x}</div></div>`).join('')}
+<div class="card" style="width:520px;display:flex;flex-direction:column;justify-content:center;gap:16px" ${a(1.1,'flyL')}>
+${['Titel','Kurzbeschreibung','Zustand','Maße','Hinweis'].map((x,i)=>`<div style="display:flex;align-items:center;gap:20px" ${a((1.5+i*.35).toFixed(2),'left')}><div class="num" style="width:56px;height:56px;font-size:28px">${i+1}</div><div class="big" style="font-size:38px">${x}</div></div>`).join('')}
 </div>
-<div class="card y" style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:18px" ${a(5.4)}><div class="k" style="color:#111">So</div>
-<div class="big" style="font-size:36px">Gebraucht, guter Zustand</div><div class="big" style="font-size:36px">Abplatzung am Rand, ca. 3 mm</div><div class="big" style="font-size:36px">Punze 800, ungeprüft</div><div class="big" style="font-size:36px">Zustand siehe Fotos</div></div>
-<div class="card dk" style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:18px" ${a(14.6)}><div class="k" style="color:#FDBA2D">Nicht so</div>
-<div class="big no" style="font-size:36px;color:#D9D7D0">wie neu</div><div class="big no" style="font-size:36px;color:#D9D7D0">Top Zustand</div><div class="big no" style="font-size:36px;color:#D9D7D0">selten, antik</div><div class="big no" style="font-size:36px;color:#D9D7D0">garantiert echt</div></div>
+<div class="card gr" style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:18px" ${a(5.4,'drop')}><div class="k" style="color:#FDBA2D">So</div>
+${['Gebraucht, guter Zustand','Abplatzung am Rand, ca. 3 mm','Punze 800, ungeprüft','Zustand siehe Fotos'].map((x,i)=>`<div class="big" style="font-size:35px" ${a((5.9+i*.3).toFixed(2),'left')}>${x}</div>`).join('')}</div>
+<div class="card dk" style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:18px" ${a(14.6,'flyR')}><div class="k" style="color:#FDBA2D">Nicht so</div>
+${['wie neu','Top Zustand','selten, antik','garantiert echt'].map((x,i)=>`<div class="big no" style="font-size:35px;color:#DAD7CE" ${a((15.1+i*.3).toFixed(2),'left')}>${x}</div>`).join('')}</div>
 </div></div>`,
-caps:[[.9,4.0,'Jeder Text hat fünf Teile: Titel, Kurzbeschreibung, Zustand, Maße, Hinweis.'],[5.2,4.0,'Mängel nennen wir immer. Das schafft Vertrauen und spart Rücksendungen.'],[9.6,4.6,'Echtheit, Material und Alter sichern wir nicht zu. Wir beschreiben, was wir sehen.'],[14.6,4.2,'Wörter wie selten, antik oder wie neu bleiben weg.']]},
+caps:[[1.0,3.9,'Jeder Text hat fünf Teile: Titel, Kurzbeschreibung, Zustand, Maße, Hinweis.'],[5.2,4.0,'Mängel nennen wir immer. Das schafft Vertrauen und spart Rücksendungen.'],[9.6,4.6,'Echtheit, Material und Alter sichern wir nicht zu. Wir beschreiben, was wir sehen.'],[14.6,4.2,'Wörter wie selten, antik oder wie neu bleiben weg.']]},
 
-{name:'Die Produktseite',bars:9,html:head('Verkaufen ohne Druck','Die Produktseite')+`
+{name:'Die Produktseite',bars:9,d:[1500,640,1,-340,340,1,1750,420],html:head('Verkaufen ohne Druck','Die *Produktseite')+`
+<div class="pill y" id="kb" style="position:absolute;right:110px;top:214px;height:72px;font-size:30px;padding:0 34px;box-shadow:0 10px 30px rgba(20,20,20,.18)" ${a(1.6,'drop')}>Deine Kiste (<span id="kn">0</span>)</div>
 <div class="bd"><div class="row" style="height:100%">
-<div style="width:420px;display:flex;flex-direction:column;gap:14px" ${a(1.0,'left')}><div class="ph" style="flex:1">Hauptfoto 1 / 10</div><div style="display:grid;grid-template-columns:repeat(5,1fr);gap:10px">${[0,1,2,3,4].map(()=>'<div class="ph" style="height:70px;border-radius:12px;padding:0"></div>').join('')}</div></div>
-<div class="card" style="width:560px;display:flex;flex-direction:column;gap:14px;position:relative;padding:28px 32px" ${a(1.4,'left')}>
-<div style="display:flex;gap:10px"><span class="pill" style="height:44px;font-size:22px;background:#FFF1CC;padding:0 18px">Einzelstück</span></div>
+<div style="width:420px;display:flex;flex-direction:column;gap:14px" ${a(1.1,'flyL')}><div class="ph" style="flex:1;background:#DCD3BF">Hauptfoto 1 / 10</div><div style="display:grid;grid-template-columns:repeat(5,1fr);gap:10px">${[0,1,2,3,4].map(()=>'<div class="ph" style="height:70px;border-radius:12px;padding:0;background:#DCD3BF"></div>').join('')}</div></div>
+<div class="card" style="width:560px;display:flex;flex-direction:column;gap:14px;position:relative;padding:28px 32px" ${a(1.5,'drop')}>
+<div style="display:flex;gap:10px"><span class="pill" style="height:44px;font-size:22px;background:#1F4A3F;color:#fff;padding:0 18px">Einzelstück</span></div>
 <div class="big" style="font-size:40px">Silbermünze im Etui</div>
-<div style="font:700 58px Quicksand,sans-serif;line-height:1">89,00 €</div>
+<div style="font:400 64px Anton,sans-serif;line-height:1">89,00 €</div>
 <div class="tx" style="font-size:22px">inkl. MwSt., zzgl. 5,99 € Versand</div>
-<div style="border:2px solid #E3E2DD;border-radius:16px;padding:12px 16px"><div style="font:600 24px Inter,sans-serif">Zustand: Gebraucht, guter Zustand</div><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px"><i style="height:10px;border-radius:5px;background:#111"></i><i style="height:10px;border-radius:5px;background:#111"></i><i style="height:10px;border-radius:5px;background:#E3E2DD"></i><i style="height:10px;border-radius:5px;background:#E3E2DD"></i></div></div>
-<div style="font:600 24px Inter,sans-serif;display:flex;align-items:center;gap:10px"><i style="width:14px;height:14px;border-radius:50%;background:#1E7A46"></i>Verfügbar, 1 Stück</div>
-<div style="height:70px;border-radius:999px;background:#FDBA2D;display:flex;align-items:center;justify-content:center;font:600 30px Inter,sans-serif">In die Kiste legen</div>
-${[[150,5.2],[258,7.0],[336,8.8],[392,10.6]].map((b,i)=>`<div class="num" style="position:absolute;right:-30px;top:${b[0]}px;width:60px;height:60px;font-size:30px;border:4px solid #F4F3EF" ${a(b[1],'pop')}>${i+1}</div>`).join('')}
+<div style="border:2px solid #DAD7CE;border-radius:16px;padding:12px 16px"><div style="font:700 24px Inter,sans-serif">Zustand: Gebraucht, guter Zustand</div><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px"><i style="height:10px;border-radius:5px;background:#1F4A3F"></i><i style="height:10px;border-radius:5px;background:#1F4A3F"></i><i style="height:10px;border-radius:5px;background:#DAD7CE"></i><i style="height:10px;border-radius:5px;background:#DAD7CE"></i></div></div>
+<div style="font:700 24px Inter,sans-serif;display:flex;align-items:center;gap:10px"><i style="width:14px;height:14px;border-radius:50%;background:#1F4A3F"></i>Verfügbar, 1 Stück</div>
+<div id="btn" style="height:72px;border-radius:999px;background:#FDBA2D;display:flex;align-items:center;justify-content:center;font:800 30px Inter,sans-serif">In die Kiste legen</div>
+${[[158,5.2],[268,7.0],[346,8.8],[404,10.6]].map((b,i)=>`<div class="num" style="position:absolute;right:-30px;top:${b[0]}px;width:60px;height:60px;font-size:30px;border:4px solid #F3EEE3" ${a(b[1],'pop')}>${i+1}</div>`).join('')}
 </div>
 <div style="flex:1;display:flex;flex-direction:column;gap:16px;justify-content:center;padding-left:26px">
-${[['Preis und Versand sofort sichtbar',5.2],['Zustand ehrlich, mit Skala',7.0],['Einzelstück: nur einmal da',8.8],['Ein großer Knopf, heißt „Kiste“',10.6]].map((c,i)=>`<div class="card" style="display:flex;align-items:center;gap:22px;padding:20px 28px" ${a(c[1],'right')}><div class="num" style="width:56px;height:56px;font-size:28px">${i+1}</div><div class="big" style="font-size:34px">${c[0]}</div></div>`).join('')}
+${[['Preis und Versand sofort sichtbar',5.2],['Zustand ehrlich, mit Skala',7.0],['Einzelstück: nur einmal da',8.8],['Ein großer Knopf, heißt „Kiste“',10.6]].map((c,i)=>`<div class="card" style="display:flex;align-items:center;gap:22px;padding:20px 28px" ${a(c[1],'flyR')}><div class="num" style="width:56px;height:56px;font-size:28px">${i+1}</div><div class="big" style="font-size:33px">${c[0]}</div></div>`).join('')}
 </div>
-</div></div>`,
-caps:[[.9,4.0,'Die Produktseite verkauft ohne Druck. Sie beantwortet die Fragen, an denen Käufe scheitern.'],[5.2,5.0,'Was kostet es mit Versand? In welchem Zustand ist es? Ist es noch da?'],[10.6,5.0,'Der Warenkorb heißt bei uns Kiste. Auf dem Handy bleibt der Knopf immer sichtbar.'],[16.0,4.8,'Preise sind Festpreise. Verhandelt wird nicht.']]},
-
-{name:'Versand und Rückgabe',bars:8,html:head('Nach dem Kauf','Bestellung, Versand, Rückgabe')+`
-<div class="bd"><div class="g" style="grid-template-columns:repeat(3,1fr);grid-template-rows:1fr 1fr">
-<div class="card y" ${a(1.0)}><div class="k" style="color:#111">Versand</div><div class="big" style="margin-top:14px;font-size:50px">5,99 €</div><div class="tx" style="color:#111">je Bestellung, ab 100 € frei</div></div>
-<div class="card" ${a(1.6)}><div class="k">Liefergebiet</div><div class="big" style="margin-top:14px">Deutschland und Österreich</div><div class="tx">Preis für Österreich noch offen</div></div>
-<div class="card" ${a(5.6)}><div class="k">Versandtage</div><div class="big" style="margin-top:14px;font-size:50px">Mo · Do · Fr</div><div class="tx">mit DHL, sorgfältig verpackt</div></div>
-<div class="card" ${a(10.4)}><div class="k">Widerruf</div><div class="big" style="margin-top:14px;font-size:50px">14 Tage</div><div class="tx">auch bei Gebrauchtem</div></div>
-<div class="card dk" ${a(11.2)}><div class="k" style="color:#FDBA2D">Lager und Retouren</div><div class="big" style="margin-top:14px">Untere Au 10</div><div class="tx">87600 Kaufbeuren · keine Abholung</div></div>
-<div class="card" ${a(15.2)}><div class="k">Bezahlen</div><div class="big" style="margin-top:14px;font-size:36px">PayPal · Klarna<br>Kreditkarte · Überweisung</div></div>
-</div></div>`,
-caps:[[.9,4.4,'Der Versand kostet 5,99 Euro, ab 100 Euro ist er frei. Wir liefern nach Deutschland und Österreich.'],[5.6,4.2,'Pakete gehen montags, donnerstags und freitags raus, sorgfältig verpackt.'],[10.2,4.6,'Kunden können 14 Tage widerrufen, auch bei Gebrauchtem. Retouren kommen ins Lager.'],[15.0,4.0,'Bezahlt wird mit PayPal, Klarna, Kreditkarte oder Überweisung.']]},
-
-{name:'Kunden ohne Anzeigen',bars:10,html:head('Sechs Bausteine, wirken nach Monaten statt Tagen','Kunden ohne bezahlte Anzeigen')+`
-<div class="bd"><div class="g" style="grid-template-columns:repeat(3,1fr);grid-template-rows:1fr 1fr">
-${[['Kategorieseiten','Jede Kategorie mit eigenem Text für Google.',5.2,''],['Ratgeber','Ein Artikel pro Woche, z. B. „Sammeltassen bestimmen“.',6.4,'y'],['Verkaufte Seiten bleiben','Als „Bereits gefunden“, mit ähnlichen Stücken.',10.0,''],['Newsletter','Alle zwei Wochen. Zur Anmeldung 5 € Gutschein.',14.4,''],['Instagram und Facebook','Fundstück der Woche, Blick ins Lager.',19.0,''],['Bewertungen','Nach jeder Bestellung um eine Shop-Bewertung bitten.',20.4,'']].map((c,i)=>`<div class="card ${c[3]}" style="display:flex;gap:24px;align-items:flex-start" ${a(c[2])}><div class="num">${i+1}</div><div><div class="big" style="font-size:38px">${c[0]}</div><div class="tx" style="margin-top:10px;font-size:28px${c[3]?';color:#111':''}">${c[1]}</div></div></div>`).join('')}
-</div></div>`,
-caps:[[.9,3.8,'Kunden sollen uns auch ohne bezahlte Anzeigen finden. Dafür gibt es sechs Bausteine.'],[5.0,4.6,'Jede Kategorie bekommt einen eigenen Text. Dazu kommt jede Woche ein Ratgeber-Artikel.'],[9.9,4.2,'Verkaufte Stücke bleiben als Seite stehen und führen zu ähnlichen Stücken.'],[14.3,4.4,'Alle zwei Wochen geht der Newsletter raus. Zur Anmeldung gibt es 5 Euro Gutschein.'],[18.9,4.7,'Instagram und Facebook zeigen Fundstücke. Nach jeder Bestellung bitten wir um eine Bewertung.']]},
-
-{name:'Die Woche',bars:7,html:head('Vorschlag, Versandtage sind fest','Die Woche bei TROEDLY')+`
-<div class="bd"><div class="g" style="grid-template-columns:repeat(5,1fr);grid-template-rows:1fr 76px">
-${[['Mo','Versand','Bestellungen vom Wochenende packen',1],['Di','Fotos und Liste','Bis zu 20 neue Stücke aufnehmen',0],['Mi','Einstellen','Neue Artikel online, Ratgeber-Artikel',0],['Do','Versand','Dazu Fundstück der Woche posten',1],['Fr','Versand','Lager aufräumen, Kisten packen',1]].map((d,i)=>`<div class="card${d[3]?' y':''}" style="display:flex;flex-direction:column;gap:12px" ${a((1.0+i*.5).toFixed(2))}><div class="k" style="color:#111;font-size:30px">${d[0]}</div><div class="big" style="font-size:40px">${d[1]}</div><div class="tx" style="font-size:27px${d[3]?';color:#111':''}">${d[2]}</div></div>`).join('')}
-<div class="card dk" style="grid-column:1 / 6;display:flex;align-items:center;gap:26px;padding:0 34px" ${a(11.0)}><div class="big" style="font-size:34px;color:#FDBA2D">Alle zwei Wochen</div><div class="tx">Newsletter „Frisch eingetroffen“ mit den neuen Stücken</div></div>
-</div></div>`,
-caps:[[.9,4.6,'So könnte eine Woche aussehen. Die Versandtage sind fest, der Rest ist ein Vorschlag.'],[6.0,4.4,'Bis zu 20 neue Stücke pro Woche: lieber wenige gute als viele schlechte.'],[10.9,5.2,'Wichtig ist der feste Rhythmus. Kunden und Google mögen Regelmäßigkeit.']]},
-
-{name:'Merksatz',bars:6,html:`
-<div style="position:absolute;inset:0;background:#FDBA2D"></div>
-<img src="logo.png" alt="" style="position:absolute;left:96px;top:50px;height:150px" ${a(.1,'none')}>
-<div style="position:absolute;left:110px;right:110px;top:250px">
-<div class="k" style="color:#111" ${a(.3)}>TROEDLY in drei Worten</div>
-<div style="font:700 136px/1.05 Quicksand,sans-serif;margin-top:22px"><span style="display:inline-block" ${a(.7)}>Ehrlich.</span> <span style="display:inline-block" ${a(1.5)}>Ruhig.</span> <span style="display:inline-block" ${a(2.3)}>Einzelstück.</span></div>
-<div class="card dk" style="margin-top:56px;display:inline-block;max-width:1500px" ${a(5.2)}><div class="big" style="font-size:46px">Würde sich das auf einem ruhigen Flohmarkt richtig anfühlen?</div><div class="tx" style="margin-top:10px">Wenn nein, lassen wir es.</div></div>
+</div>
+<div id="fly" style="position:absolute;left:700px;top:420px;width:44px;height:44px;border-radius:12px;background:#141414;opacity:0"></div>
+<svg id="cur" width="64" height="64" viewBox="0 0 24 24" style="position:absolute;left:0;top:0;opacity:0;filter:drop-shadow(0 6px 10px rgba(0,0,0,.35))"><path d="M5 3l14 8-6 1.6L10 19z" fill="#141414" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg>
 </div>`,
-caps:[[.8,3.8,'Drei Worte fassen TROEDLY zusammen: ehrlich, ruhig, Einzelstück.'],[5.0,5.0,'Wenn du unsicher bist, frag dich: Würde sich das auf einem ruhigen Flohmarkt richtig anfühlen?'],[10.4,3.2,'Wenn nein, lassen wir es.']]}
+tick(t,el){const q=s=>el.querySelector(s),cur=q('#cur'),btn=q('#btn'),fly=q('#fly'),kn=q('#kn'),kb=q('#kb');
+  const u=io((t-12.2)/1.3),cx=1320+(690-1320)*u,cy=470+(440-470)*u-Math.sin(u*Math.PI)*60;
+  cur.style.opacity=cl((t-12)/.3)*cl((15.4-t)/.4);cur.style.transform=`translate(${cx}px,${cy}px) scale(${1-.18*bump((t-13.6)/.35)})`;
+  btn.style.transform=`scale(${1-.07*bump((t-13.6)/.35)})`;btn.style.background=t>13.7&&t<21?'#1F4A3F':'#FDBA2D';btn.style.color=t>13.7&&t<21?'#fff':'#141414';btn.textContent=t>13.7?'Liegt in deiner Kiste':'In die Kiste legen';
+  const f=io((t-13.8)/.9);fly.style.opacity=t>13.8&&t<14.7?1:0;fly.style.transform=`translate(${f*850}px,${-f*510-Math.sin(f*Math.PI)*160}px) rotate(${f*200}deg) scale(${1-.4*f})`;
+  kn.textContent=t>14.65?'1':'0';if(t>14.6)kb.style.transform=`scale(${1+.22*bump((t-14.65)/.5)})`;},
+caps:[[1.0,3.9,'Die Produktseite verkauft ohne Druck. Sie beantwortet die Fragen, an denen Käufe scheitern.'],[5.2,5.0,'Was kostet es mit Versand? In welchem Zustand ist es? Ist es noch da?'],[10.6,5.0,'Der Warenkorb heißt bei uns Kiste. Auf dem Handy bleibt der Knopf immer sichtbar.'],[16.0,4.8,'Preise sind Festpreise. Verhandelt wird nicht.']]},
+
+{name:'Versand und Rückgabe',bars:8,bg:'g',dk:1,d:[-400,640,1,1640,420,1.1,60,840],html:head('Nach dem Kauf','Versand und *Rückgabe')+`
+<div style="position:absolute;right:110px;top:196px;width:520px;height:70px" ${a(5.2)}>
+<div style="position:absolute;left:0;right:0;top:34px;border-top:5px dashed #F3EEE3;opacity:.6"></div>
+<div style="position:absolute;left:0;top:50px;font:700 20px Inter,sans-serif;color:#F3EEE3">Lager Kaufbeuren</div><div style="position:absolute;right:0;top:50px;font:700 20px Inter,sans-serif;color:#F3EEE3">Kunde</div>
+<div style="position:absolute;left:0;top:6px;width:58px;height:58px;border-radius:12px;background:#FDBA2D;display:flex;align-items:center;justify-content:center" data-mv="462,0,5.8,3.6"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#141414" stroke-width="2.4" stroke-linejoin="round"><path d="M3 8l9-5 9 5v9l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v9"/></svg></div>
+</div>
+<div class="bd"><div class="g" style="grid-template-columns:repeat(3,1fr);grid-template-rows:1fr 1fr">
+<div class="card y" ${a(1.1,'flyL')}><div class="k" style="color:#141414">Versand</div><div class="an" style="margin-top:12px;font-size:84px"><span data-cnt="5.99,1.3,1.2,2"></span> €</div><div class="tx" style="color:#141414">je Bestellung, ab 100 € frei</div></div>
+<div class="card" ${a(1.7,'drop')}><div class="k">Liefergebiet</div><div class="big" style="margin-top:14px">Deutschland und Österreich</div><div class="tx">Preis für Österreich noch offen</div></div>
+<div class="card" ${a(5.6,'flyR')}><div class="k">Versandtage</div><div class="an" style="margin-top:12px;font-size:84px">MO · DO · FR</div><div class="tx">mit DHL, sorgfältig verpackt</div></div>
+<div class="card" ${a(10.4,'flyL')}><div class="k">Widerruf</div><div class="an" style="margin-top:12px;font-size:84px"><span data-cnt="14,10.6,1.0,0"></span> TAGE</div><div class="tx">auch bei Gebrauchtem</div></div>
+<div class="card dk" ${a(11.2,'drop')}><div class="k" style="color:#FDBA2D">Lager und Retouren</div><div class="big" style="margin-top:14px">Untere Au 10</div><div class="tx">87600 Kaufbeuren · keine Abholung</div></div>
+<div class="card" ${a(15.2,'flyR')}><div class="k">Bezahlen</div><div class="big" style="margin-top:14px;font-size:36px">PayPal · Klarna<br>Kreditkarte · Überweisung</div></div>
+</div></div>`,
+caps:[[1.0,4.3,'Der Versand kostet 5,99 Euro, ab 100 Euro ist er frei. Wir liefern nach Deutschland und Österreich.'],[5.6,4.2,'Pakete gehen montags, donnerstags und freitags raus, sorgfältig verpackt.'],[10.2,4.6,'Kunden können 14 Tage widerrufen, auch bei Gebrauchtem. Retouren kommen ins Lager.'],[15.0,4.0,'Bezahlt wird mit PayPal, Klarna, Kreditkarte oder Überweisung.']]},
+
+{name:'Kunden ohne Anzeigen',bars:10,d:[1480,620,1,-340,340,1,1740,860],html:head('Sechs Bausteine, wirken nach Monaten statt Tagen','Kunden ohne *Anzeigen')+`
+<div class="bd"><div class="g" style="grid-template-columns:repeat(3,1fr);grid-template-rows:1fr 1fr">
+${[['Kategorieseiten','Jede Kategorie mit eigenem Text für Google.',5.2,'','flyL'],['Ratgeber','Ein Artikel pro Woche, z. B. „Sammeltassen bestimmen“.',6.4,'y','drop'],['Verkaufte Seiten bleiben','Als „Bereits gefunden“, mit ähnlichen Stücken.',10.0,'','flyR'],['Newsletter','Alle zwei Wochen. Zur Anmeldung 5 € Gutschein.',14.4,'','flyL'],['Instagram und Facebook','Fundstück der Woche, Blick ins Lager.',19.0,'','drop'],['Bewertungen','Nach jeder Bestellung um eine Shop-Bewertung bitten.',20.4,'gr','flyR']].map((c,i)=>`<div class="card ${c[3]}" style="display:flex;gap:24px;align-items:flex-start" ${a(c[2],c[4])}><div class="num">${i+1}</div><div><div class="big" style="font-size:37px">${c[0]}</div><div class="tx" style="margin-top:10px;font-size:28px${c[3]==='y'?';color:#141414':''}">${c[1]}</div></div></div>`).join('')}
+</div></div>`,
+caps:[[1.0,3.7,'Kunden sollen uns auch ohne bezahlte Anzeigen finden. Dafür gibt es sechs Bausteine.'],[5.0,4.6,'Jede Kategorie bekommt einen eigenen Text. Dazu kommt jede Woche ein Ratgeber-Artikel.'],[9.9,4.2,'Verkaufte Stücke bleiben als Seite stehen und führen zu ähnlichen Stücken.'],[14.3,4.4,'Alle zwei Wochen geht der Newsletter raus. Zur Anmeldung gibt es 5 Euro Gutschein.'],[18.9,4.7,'Instagram und Facebook zeigen Fundstücke. Nach jeder Bestellung bitten wir um eine Bewertung.']]},
+
+{name:'Die Woche',bars:7,bg:'k',dk:1,d:[-400,620,1,1640,380,1,80,820],html:head('Vorschlag, Versandtage sind fest','Die Woche bei *TROEDLY')+`
+<div class="bd"><div class="g" style="grid-template-columns:repeat(5,1fr);grid-template-rows:1fr 76px">
+${[['MO','Versand','Bestellungen vom Wochenende packen',1],['DI','Fotos und Liste','Bis zu 20 neue Stücke aufnehmen',0],['MI','Einstellen','Neue Artikel online, Ratgeber-Artikel',0],['DO','Versand','Dazu Fundstück der Woche posten',1],['FR','Versand','Lager aufräumen, Kisten packen',1]].map((d,i)=>`<div class="card${d[3]?' y':''}" style="display:flex;flex-direction:column;gap:10px" ${a((1.2+i*.45).toFixed(2),'drop')}><div class="an" style="font-size:72px">${d[0]}</div><div class="big" style="font-size:38px">${d[1]}</div><div class="tx" style="font-size:27px${d[3]?';color:#141414':''}">${d[2]}</div></div>`).join('')}
+<div class="card gr" style="grid-column:1 / 6;display:flex;align-items:center;gap:26px;padding:0 34px" ${a(11.0,'flyL')}><div class="an" style="font-size:40px;color:#FDBA2D;flex:none">ALLE ZWEI WOCHEN</div><div class="tx">Newsletter „Frisch eingetroffen“ mit den neuen Stücken</div></div>
+</div></div>`,
+caps:[[1.0,4.5,'So könnte eine Woche aussehen. Die Versandtage sind fest, der Rest ist ein Vorschlag.'],[6.0,4.4,'Bis zu 20 neue Stücke pro Woche: lieber wenige gute als viele schlechte.'],[10.9,5.2,'Wichtig ist der feste Rhythmus. Kunden und Google mögen Regelmäßigkeit.']]},
+
+{name:'Merksatz',bars:6,bg:'y',d:[1240,120,1.3, 1500,-260,1, 1000,780],disc:'#1F4A3F',html:`
+<img src="logo.png" alt="" style="position:absolute;left:96px;top:50px;height:150px" ${a(.5,'drop')}>
+<div style="position:absolute;left:110px;right:110px;top:236px">
+<div class="k" style="color:#141414" ${a(.7,'left')}>TROEDLY in drei Worten</div>
+<div style="font:400 176px/1 Anton,sans-serif;text-transform:uppercase;margin-top:16px"><span style="display:inline-block" ${a(.9,'slam')}>Ehrlich.</span> <span style="display:inline-block;color:#1F4A3F" ${a(1.7,'slam')}>Ruhig.</span><br><span style="display:inline-block" ${a(2.5,'slam')}>Einzelstück.</span></div>
+<div class="card dk" style="margin-top:34px;display:inline-block;max-width:1500px" ${a(5.2,'flyL')}><div class="big" style="font-size:44px">Würde sich das auf einem ruhigen Flohmarkt richtig anfühlen?</div><div class="tx" style="margin-top:10px">Wenn nein, lassen wir es.</div></div>
+</div>`,
+caps:[[.9,3.7,'Drei Worte fassen TROEDLY zusammen: ehrlich, ruhig, Einzelstück.'],[5.0,5.0,'Wenn du unsicher bist, frag dich: Würde sich das auf einem ruhigen Flohmarkt richtig anfühlen?'],[10.4,3.2,'Wenn nein, lassen wir es.']]}
 ];
+const BG={p:'#F3EEE3',g:'#1F4A3F',k:'#141414',y:'#FDBA2D'};
 const LEN=S.map(s=>s.bars),ST=[];let acc=0;S.forEach(s=>{ST.push(acc);acc+=s.bars*BAR});const TOTAL=acc;
-const root=document.getElementById('scenes');
-root.innerHTML=S.map(s=>`<div class="sc">${s.html}</div>`).join('');
+const $=id=>document.getElementById(id);
+const root=$('scenes');
+root.innerHTML=S.map(s=>`<div class="sc${s.dk?' dkbg':''}">${s.html}</div>`).join('');
 const scenes=[...root.children];
 const anims=scenes.map(el=>[...el.querySelectorAll('[data-t]')].map(e=>({e,t:+e.dataset.t,fx:e.dataset.fx})));
 const grows=scenes.map(el=>[...el.querySelectorAll('[data-g]')].map(e=>{const p=e.dataset.g.split(',');return{e,t:+p[0],d:+p[1]}}));
-const cap=document.getElementById('cap'),bar=document.getElementById('bar'),chap=document.getElementById('chap'),top_=document.getElementById('top');
-const cl=x=>Math.max(0,Math.min(1,x)),ease=x=>1-Math.pow(1-cl(x),3);
+const moves=scenes.map(el=>[...el.querySelectorAll('[data-mv]')].map(e=>{const p=e.dataset.mv.split(',');return{e,x:+p[0],y:+p[1],t:+p[2],d:+p[3],lin:p[4]==='lin'}}));
+const cnts=scenes.map(el=>[...el.querySelectorAll('[data-cnt]')].map(e=>{const p=e.dataset.cnt.split(',');return{e,v:+p[0],t:+p[1],d:+p[2],n:+p[3]}}));
+const cap=$('cap'),bar=$('bar'),chap=$('chap'),top_=$('top'),bg=$('bg'),disc=$('disc'),ring=$('ring'),dash=$('dash'),w1=$('w1'),w2=$('w2');
+const cl=x=>Math.max(0,Math.min(1,x)),ease=x=>1-Math.pow(1-cl(x),3),io=x=>{x=cl(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
+const back=x=>{x=cl(x);const c1=1.25,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+const bump=x=>x<=0||x>=1?0:Math.sin(x*Math.PI);
+const lerp=(a,b,u)=>a+(b-a)*u;
 let capKey='';
 function seek(T){
   T=Math.max(0,Math.min(TOTAL-1e-4,T));let i=S.length-1;while(ST[i]>T)i--;
-  const t=T-ST[i],dur=S[i].bars*BAR;
+  const t=T-ST[i],dur=S[i].bars*BAR,sc=S[i];
   scenes.forEach((el,j)=>{el.style.display=j===i?'block':'none'});
-  scenes[i].style.opacity=Math.min(i===0?1:cl(t/.45),i===S.length-1?cl((dur-t)/.8):cl((dur-t)/.35));
-  for(const x of anims[i]){const p=ease((t-x.t)/.7);x.e.style.opacity=p;
-    x.e.style.transform=x.fx==='left'?`translateX(${(p-1)*70}px)`:x.fx==='right'?`translateX(${(1-p)*70}px)`:x.fx==='pop'?`scale(${.82+.18*p})`:x.fx==='none'?'none':`translateY(${(1-p)*46}px)`}
+  scenes[i].style.opacity=i===S.length-1?cl((dur-t)/.8):1;
+  bg.style.background=BG[sc.bg||'p'];
+  // Übergang: zwei Farbflächen fahren über das Bild
+  let u1=0,u2=0,dir=0;
+  if(i<S.length-1&&dur-t<.42){dir=1;u1=io(1-(dur-t)/.42);u2=io(1-(dur-t-.07)/.35)}
+  else if(i>0&&t<.55){dir=-1;u1=io(t/.5);u2=io((t-.08)/.47)}
+  w1.style.transform=dir>0?`translateX(${(1-u1)*100}%)`:dir<0?`translateX(${-u1*100}%)`:'translateX(100%)';
+  w2.style.transform=dir>0?`translateX(${(1-u2)*100}%)`:dir<0?`translateX(${-u2*100}%)`:'translateX(100%)';
+  // Deko-Formen gleiten von Szene zu Szene und treiben langsam
+  const d0=S[Math.max(0,i-1)].d,d1=sc.d,u=io(t/1.6),dr=Math.sin(T*.5)*14,dr2=Math.cos(T*.4)*18;
+  disc.style.transform=`translate(${lerp(d0[0],d1[0],u)+dr}px,${lerp(d0[1],d1[1],u)+dr2}px) scale(${lerp(d0[2],d1[2],u)})`;
+  ring.style.transform=`translate(${lerp(d0[3],d1[3],u)-dr2}px,${lerp(d0[4],d1[4],u)+dr}px) scale(${lerp(d0[5],d1[5],u)})`;
+  dash.style.transform=`translate(${lerp(d0[6],d1[6],u)}px,${lerp(d0[7],d1[7],u)}px) rotate(${T*14}deg)`;
+  disc.style.background=sc.disc||(sc.bg==='k'?'#1F4A3F':'#FDBA2D');
+  ring.style.borderColor=sc.bg==='g'?'#2B6657':sc.bg==='y'?'#141414':sc.bg==='k'?'#FDBA2D':'#1F4A3F';ring.style.opacity=sc.bg==='y'?.18:sc.bg==='k'?.9:.5;
+  dash.style.borderColor=sc.dk?'#F3EEE3':'#141414';
+  for(const x of anims[i]){const r=(t-x.t)/.85,p=ease(r),b=back(r);let tr,op=cl(r*3.4);
+    switch(x.fx){
+      case 'left':tr=`translateX(${(b-1)*170}px)`;break;
+      case 'right':tr=`translateX(${(1-b)*170}px)`;break;
+      case 'flyL':tr=`translateX(${(b-1)*1300}px) rotate(${(b-1)*9}deg)`;break;
+      case 'flyR':tr=`translateX(${(1-b)*1300}px) rotate(${(1-b)*9}deg)`;break;
+      case 'drop':tr=`translateY(${(b-1)*820}px) rotate(${(1-b)*-12}deg)`;break;
+      case 'pop':tr=`scale(${Math.max(0,back(r*1.25))})`;break;
+      case 'flip':tr=`perspective(1600px) rotateY(${(1-back(r))*-100}deg)`;op=cl(r*6);break;
+      case 'slam':tr=`scale(${1+(1-ease(r*1.6))*2.2}) rotate(${(1-ease(r*1.6))*-6}deg)`;op=cl(r*4);break;
+      case 'rise':tr=`translateY(${(1-ease(r*1.15))*118}%)`;op=1;break;
+      case 'none':tr='none';break;
+      default:tr=`translateY(${(1-b)*110}px)`}
+    x.e.style.opacity=op;x.e.style.transform=tr}
   for(const g of grows[i])g.e.style.transform=`scaleX(${cl((t-g.t)/g.d)})`;
+  for(const m of moves[i]){const q=m.lin?cl((t-m.t)/m.d):io((t-m.t)/m.d);m.e.style.transform=`translate(${m.x*q}px,${m.y*q}px)`}
+  for(const c of cnts[i])c.e.textContent=(c.v*ease((t-c.t)/c.d)).toFixed(c.n).replace('.',',');
+  if(sc.tick)sc.tick(t,scenes[i]);
   const plain=i===0||i===S.length-1;
-  top_.style.opacity=plain?0:1;
-  chap.textContent=String(i).padStart(2,'0')+' / '+String(S.length-2).padStart(2,'0')+'  ·  '+S[i].name;
-  const c=S[i].caps.findIndex(c=>t>=c[0]&&t<c[0]+c[1]);
+  top_.style.opacity=plain?0:1;chap.style.color=sc.dk?'#F3EEE3':'#5C5C58';
+  chap.textContent=String(i).padStart(2,'0')+' / '+String(S.length-2).padStart(2,'0')+'  ·  '+sc.name;
+  const c=sc.caps.findIndex(c=>t>=c[0]&&t<c[0]+c[1]);
   if(c<0){cap.style.opacity=0;capKey=''}else{
-    const [c0,cd,txt]=S[i].caps[c],key=i+'_'+c;
+    const [c0,cd,txt]=sc.caps[c],key=i+'_'+c;
     if(key!==capKey){capKey=key;cap.innerHTML='<div>'+txt.split(' ').map(w=>`<span>${w} </span>`).join('')+'</div>'}
     const lt=t-c0,sp=[...cap.querySelectorAll('span')],step=Math.min(.11,cd*.42/sp.length);
-    cap.style.opacity=Math.min(cl(lt/.25),cl((cd-lt)/.3));
-    sp.forEach((s,n)=>{const p=ease((lt-.12-n*step)/.32);s.style.opacity=.18+.82*p;s.style.transform=`translateY(${(1-p)*10}px)`;s.style.color=p>0&&p<1?'#FDBA2D':'#fff'});
+    cap.style.opacity=Math.min(cl(lt/.25),cl((cd-lt)/.3));cap.style.transform=`translateY(${(1-ease(lt/.35))*60}px)`;
+    sp.forEach((s,n)=>{const p=ease((lt-.12-n*step)/.32);s.style.opacity=.2+.8*p;s.style.transform=`translateY(${(1-p)*12}px) scale(${1+.12*bump((lt-.12-n*step)/.32)})`;s.style.color=p>0&&p<1?'#FDBA2D':'#fff'});
   }
   bar.style.transform=`scaleX(${T/TOTAL})`;
 }
-function fit(){const s=Math.min(innerWidth/1920,innerHeight/1080);document.getElementById('stage').style.transform=`translate(-50%,-50%) scale(${s})`}
+function fit(){const s=Math.min(innerWidth/1920,innerHeight/1080);$('stage').style.transform=`translate(-50%,-50%) scale(${s})`}
 addEventListener('resize',fit);fit();
 const Q=new URLSearchParams(location.search);
 window.seek=seek;window.TOTAL=TOTAL;window.LEN=LEN;window.ST=ST;
