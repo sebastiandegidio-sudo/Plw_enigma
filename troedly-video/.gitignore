@@ -5,3 +5,4 @@
 node_modules
 .shots
 .build.log
+.master.mp4
