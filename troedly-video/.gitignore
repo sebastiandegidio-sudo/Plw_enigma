@@ -7,3 +7,4 @@ node_modules
 .build.log
 .master.mp4
 .drive.mp4
+.voice.wav
